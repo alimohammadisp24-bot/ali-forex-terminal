@@ -1,0 +1,2099 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1424">
+<meta name="description" content="ALI FOREX personal trading terminal">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png"><title>ALI FOREX · علی فارکس</title>
+<style>
+:root{--bg:#091321;--panel:#111f32;--panel2:#0b1728;--line:#2a405a;--txt:#edf4ff;--muted:#9fb2ca;--green:#42d6a0;--red:#ff7184;--gold:#f2c969;--blue:#70baff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+header{padding:18px 16px;background:linear-gradient(130deg,#172e49,#0a1525);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:900;letter-spacing:.5px}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+main{max-width:1000px;margin:auto;padding:13px;display:grid;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{font-size:15px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px}
+input,select,button{width:100%;min-width:0;background:#091626;color:var(--txt);border:1px solid #354d69;border-radius:10px;padding:11px;font:inherit}
+button{border:0;background:#2458a6;font-weight:bold;cursor:pointer}button.good{background:#137b60}button.secondary{background:#293f5b}button.danger{background:#843d4b}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.stat{background:var(--panel2);border-radius:11px;padding:11px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.stat strong{font-size:17px;display:block;overflow-wrap:anywhere}
+.signal{font-size:26px!important;letter-spacing:1px}.buy{color:var(--green)!important}.sell{color:var(--red)!important}.wait{color:var(--gold)!important}
+.note{font-size:11px;line-height:1.9;color:var(--muted);margin-top:9px}.msg{font-size:12px;color:var(--gold);line-height:1.8;margin-top:9px;white-space:pre-wrap}
+.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{background:#0a1728;border:1px solid var(--line);padding:7px 9px;border-radius:9px;font-size:11px;color:var(--muted)}
+canvas{width:100%;height:230px;background:#081524;border-radius:10px;display:block;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted)}
+iframe{width:100%;height:470px;border:0}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+#aliJournal .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#aliJournal .stat{border:1px solid rgba(130,165,200,.13);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+#aliJournal h2,#aliJournal h3{letter-spacing:.1px}
+#aliJournal select,#aliJournal input{min-height:46px}
+#aliJournal .actions{display:flex;gap:10px;flex-wrap:wrap}
+#aliJournal .actions button{flex:1;min-width:130px}
+@media(max-width:560px){#aliJournal .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.signal-plan{margin-top:14px;padding:14px;border:1px solid rgba(125,160,190,.22);border-radius:14px;background:linear-gradient(145deg,rgba(24,43,62,.72),rgba(12,22,34,.78))}
+.signal-plan h3{margin:0;font-size:1rem}
+.plan-table{width:100%;border-collapse:collapse;min-width:520px}
+.plan-table th,.plan-table td{padding:12px 10px;border-bottom:1px solid rgba(140,170,200,.16);text-align:right;white-space:nowrap}
+.plan-table th{color:var(--muted);font-size:.78rem}
+.plan-entry{color:#8dc7ff;font-weight:800;font-size:1.05rem}
+.plan-stop{color:#ff7788;font-weight:900;font-size:1.05rem}
+.plan-target{color:#52d6a5;font-weight:900;font-size:1.05rem}
+.plan-foot{display:flex;gap:12px;flex-wrap:wrap;padding-top:12px;color:var(--muted);font-size:.88rem}
+.plan-foot b{color:var(--text)}
+
+
+:root{--bg:#070d18;--panel:#101b2b;--panel2:#0b1524;--line:#263b52;--txt:#f2f6fc;--muted:#91a5bd;--green:#55e0ad;--red:#ff657e;--gold:#e8bd69;--blue:#79bfff}
+body{background:radial-gradient(ellipse at 85% -10%,rgba(40,104,91,.22),transparent 34%),radial-gradient(ellipse at 0% 20%,rgba(49,78,130,.17),transparent 30%),#070d18}
+header{background:rgba(8,17,30,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(220,190,120,.18);padding:17px max(16px,calc((100% - 1100px)/2))}
+.brand{font-size:22px;letter-spacing:1.2px}.brand:before{content:"◆";font-size:12px;color:var(--gold);margin-left:9px}
+main{max-width:1100px;padding:18px 14px 40px;gap:15px}
+.card{background:linear-gradient(155deg,rgba(19,33,51,.97),rgba(11,22,37,.98));border:1px solid rgba(135,164,194,.16);border-radius:19px;padding:17px;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.card h2{font-size:15px;letter-spacing:.2px}
+.stat{background:linear-gradient(145deg,rgba(17,34,53,.95),rgba(8,19,33,.95));border:1px solid rgba(125,160,190,.12);border-radius:13px;padding:13px}
+.stat strong{font-variant-numeric:tabular-nums}
+input,select{background:#081525;border:1px solid #304862;border-radius:11px;min-height:45px}
+button{border-radius:11px;min-height:44px;transition:transform .15s ease,filter .15s ease;box-shadow:0 5px 14px rgba(0,0,0,.15)}
+button:active{transform:translateY(1px)}
+button.good{background:linear-gradient(120deg,#137b60,#20a879);color:#f4fff9}
+button.secondary{background:#20354d}
+button.danger{background:#813849}
+.signal-plan{background:linear-gradient(145deg,rgba(25,48,67,.92),rgba(8,19,32,.98));border:1px solid rgba(225,190,112,.22);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.plan-table th{color:#a8bbd0}.plan-entry{color:#8dcaff}.plan-stop{color:#ff7188}.plan-target{color:#5ce0ad}
+#aliJournal .stat{background:linear-gradient(145deg,#13283a,#0a1726);border-color:rgba(221,190,120,.13)}
+#aliJournal .stat strong{font-size:20px}
+.wealth-hero{position:relative;overflow:hidden;padding:23px 22px 17px;border-radius:22px;border:1px solid rgba(224,190,119,.27);background:radial-gradient(ellipse at 80% 0%,rgba(66,155,119,.22),transparent 36%),linear-gradient(120deg,#142b3d 0%,#0b1728 58%,#111c2c 100%);box-shadow:0 18px 45px rgba(0,0,0,.28)}
+.wealth-hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(226,190,119,.10);border-radius:50%;left:-125px;top:-190px;box-shadow:0 0 0 25px rgba(226,190,119,.025),0 0 0 55px rgba(226,190,119,.02);pointer-events:none}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}
+.hero-kicker{font-size:10px;letter-spacing:2px;color:#b5c9d6;font-weight:800}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55e0ad;box-shadow:0 0 12px #55e0ad;margin-left:7px}
+.hero-title{font-size:clamp(23px,5vw,36px);font-weight:950;margin-top:15px;line-height:1.5}
+.hero-title span{color:#e8c47b}
+.hero-subtitle{color:#a9bdca;font-size:12px;line-height:2;margin-top:4px}
+.hero-emblem{display:flex;flex-direction:column;align-items:center;gap:7px;color:#c8b17b;font-size:8px;letter-spacing:1px;white-space:nowrap}
+.emblem-ring{width:70px;height:70px;border:1px solid rgba(232,196,123,.6);border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 25px rgba(232,196,123,.09),0 0 25px rgba(232,196,123,.08)}
+.emblem-ring span{font-size:31px;color:#e8c47b;font-weight:300}
+.hero-bottom{display:flex;align-items:center;gap:20px;margin-top:24px;padding:17px 0 14px;border-top:1px solid rgba(206,190,151,.17);position:relative;z-index:1}
+.hero-metric{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.hero-metric small{font-size:10px;color:#9eb3c1}
+.hero-metric strong{font-size:clamp(19px,4vw,27px);font-weight:900;color:#f5f7f6;font-variant-numeric:tabular-nums}
+.hero-metric span{font-size:9px;color:#849bab}
+.hero-limit{color:#f0c879!important}
+.hero-divider{height:40px;width:1px;background:rgba(210,194,157,.2)}
+.hero-stamp{border:1px solid rgba(232,196,123,.42);border-radius:9px;padding:8px 10px;text-align:center;font-size:9px;line-height:1.5;letter-spacing:1.5px;color:#e8c47b;font-weight:900;transform:rotate(-5deg)}
+.hero-motto{border-top:1px solid rgba(206,190,151,.13);padding-top:12px;color:#dce6e8;font-size:11px;position:relative;z-index:1}
+.hero-motto span{color:#e8c47b;font-weight:900;margin-left:8px}.hero-motto i{font-style:normal;color:#8299a9;font-size:9px;margin-right:7px}
+@media(max-width:560px){.wealth-hero{padding:18px 15px}.hero-emblem{transform:scale(.82);transform-origin:top left}.hero-bottom{gap:9px}.hero-metric small{font-size:9px}.hero-metric span{font-size:8px}.hero-stamp{display:none}.hero-divider{height:34px}}
+
+
+.hero-input-label{display:block!important;color:#d9c38e!important;font-size:9px!important;margin-top:5px!important;margin-bottom:2px!important}
+.hero-capital-input{width:100%;max-width:145px;min-height:32px;padding:5px 8px!important;border:1px solid rgba(232,196,123,.38)!important;border-radius:8px!important;background:rgba(5,14,24,.72)!important;color:#f3d18c!important;font-size:13px!important;font-weight:800!important;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.hero-capital-input:focus{outline:1px solid #e8c47b;box-shadow:0 0 0 3px rgba(232,196,123,.12)}
+@media(max-width:560px){.hero-capital-input{max-width:115px;font-size:12px!important}}
+
+
+/* Mobile viewport containment and compact controls */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+header,main{width:100%;max-width:100%;min-width:0}
+main{padding-left:clamp(10px,3vw,18px);padding-right:clamp(10px,3vw,18px)}
+.card,.grid,.stats,.row,.actions,.stat,.signal-plan{min-width:0;max-width:100%}
+.grid>div,.stats>div{min-width:0}
+input,select,button{max-width:100%;min-width:0}
+.actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.action-primary{display:block}
+.action-primary button{width:100%;min-height:50px}
+.action-utility{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.action-utility button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.msg,.note{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+.signal-plan>div{min-width:0}
+.signal-plan>div[style*="overflow"]{max-width:100%;overflow-x:auto}
+.plan-table{min-width:480px}
+canvas{max-width:100%}
+@media(max-width:560px){
+ header{padding:13px 12px}
+ .brand{font-size:18px}
+ .sub{font-size:10px}
+ main{padding-top:10px;gap:10px}
+ .card{padding:12px;border-radius:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .stat{padding:9px}
+ .stat strong{font-size:15px}
+ label{font-size:10px}
+ input,select{font-size:14px;padding:10px 8px}
+ .actions{gap:7px}
+ .action-utility{grid-template-columns:1fr 1fr}
+ .action-utility button{font-size:12px;padding:10px 7px}
+ .row{flex-wrap:wrap}
+ .plan-foot{font-size:11px}
+ table{font-size:11px}
+}
+@media(max-width:360px){
+ .grid{grid-template-columns:1fr}
+ .action-utility{grid-template-columns:1fr}
+ .hero-title{font-size:22px}
+}
+
+
+/* Final compact phone layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+main{width:100%;max-width:100%;padding-left:clamp(9px,3vw,16px);padding-right:clamp(9px,3vw,16px)}
+.card,.grid,.stats,.row,.actions,.stat{min-width:0;max-width:100%}
+input,select,button,table{max-width:100%}
+canvas{max-width:100%}
+@media(max-width:560px){
+ main{padding-top:10px;gap:10px}
+ .card{padding:12px}
+ .grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:9px}
+ .stat strong{font-size:15px}
+ .row{flex-wrap:wrap}
+ .plan-table{min-width:480px}
+}
+
+
+#signalPerformanceCard table{min-width:560px}
+#signalPerformanceCard .row button{flex:1 1 140px}
+@media(max-width:560px){#signalPerformanceCard .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#signalPerformanceCard .row button{font-size:11px;padding:9px 6px}}
+
+
+#economicNewsCard table{min-width:570px}
+#economicNewsCard .row button{flex:1 1 140px}
+@media(max-width:560px){#economicNewsCard .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#economicNewsCard .row button{font-size:11px;padding:9px 6px}}
+
+
+.news-shortcut a{box-shadow:0 5px 18px #0003}#economicNewsCard{scroll-margin-top:16px;border:1px solid #a44b55;box-shadow:0 8px 24px #0002}#economicNewsCard h2:before{content:"🔔 ";}
+
+/* Collapsible sections to reduce page length */
+main{gap:9px}
+details.pfx-fold{background:linear-gradient(155deg,rgba(19,33,51,.97),rgba(11,22,37,.98));border:1px solid rgba(135,164,194,.16);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+details.pfx-fold>summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--txt);min-height:52px}
+details.pfx-fold>summary::-webkit-details-marker{display:none}
+details.pfx-fold>summary:after{content:"＋";color:var(--gold);font-size:19px;font-weight:500}
+details.pfx-fold[open]>summary:after{content:"−"}
+details.pfx-fold>section.card{border:0;border-radius:0;box-shadow:none;margin:0;padding:13px 15px 16px;border-top:1px solid rgba(135,164,194,.13)}
+#economicNewsCard .row button{min-width:0}
+@media(max-width:560px){details.pfx-fold>summary{padding:13px;font-size:13px}details.pfx-fold>section.card{padding:11px}}
+
+
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 2px;font-size:11px;color:var(--muted)}
+.chart-legend span{display:flex;align-items:center;gap:6px}
+.chart-legend i{display:inline-block;width:18px;height:3px;border-radius:3px}
+#chart{display:block;width:100%;height:260px;background:rgba(5,12,22,.35);border:1px solid var(--line);border-radius:10px}
+
+
+/* V7 chart cleanup */
+#chart{display:block;width:100%;height:260px;background:#081522;border:1px solid rgba(135,164,194,.18);border-radius:12px;padding:0}
+.chart-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:10px 2px 7px;font-size:11px;color:var(--muted)}
+.chart-legend span{display:flex;align-items:center;gap:6px}.chart-legend i{display:inline-block;width:18px;height:3px;border-radius:3px}
+.sr-panel{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:5px 0 9px}
+.sr-side{min-width:0;background:rgba(5,15,27,.48);border:1px solid rgba(135,164,194,.14);border-radius:11px;padding:9px}
+.sr-title{display:block;font-size:11px;margin-bottom:7px}.support-title{color:#42d6a0}.resistance-title{color:#ff7184}
+.sr-list{display:grid;gap:5px}.sr-item{display:grid;grid-template-columns:25px minmax(0,1fr);gap:2px 7px;align-items:center;font-size:11px}
+.sr-item span{font-weight:800;color:var(--muted)}.sr-item b{font-variant-numeric:tabular-nums;direction:ltr;text-align:right;white-space:nowrap}
+.sr-item small{grid-column:2;color:var(--muted);font-size:9px;text-align:right}.sr-empty{font-size:10px;color:var(--muted);padding:5px 0}
+#livePriceInfo{margin-top:7px;line-height:1.9}
+@media(max-width:420px){.sr-panel{gap:6px}.sr-side{padding:8px}.sr-item{font-size:10px}.chart-legend{gap:12px}}
+
+
+/* Fair Value Gap confluence */
+#fvgStatus,#fvgConfirm{font-size:13px}
+
+
+/* V9 clear price-action markers */
+.pa-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 0 5px;color:var(--muted);font-size:10px}
+.pa-legend span{display:flex;align-items:center;gap:5px}
+.pa-legend b{font:700 9px Arial;border-radius:5px;padding:3px 5px;color:#102033}
+.pa-legend .bo{background:#83bfff}.pa-legend .pb{background:#f2c969}.pa-legend .ff{background:#ff8c9b}
+.pa-events{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:22px;padding:3px 0 7px;color:var(--muted);font-size:10px;line-height:1.7}
+.pa-chip{border:1px solid rgba(135,164,194,.2);background:rgba(8,21,34,.6);border-radius:7px;padding:3px 7px;white-space:nowrap}
+.pa-chip.bo{color:#83bfff}.pa-chip.pb{color:#f2c969}.pa-chip.ff{color:#ff8c9b}
+
+
+.tv-rating-details{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:rgba(8,21,34,.35);overflow:hidden}
+.tv-rating-details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;cursor:pointer;font-size:13px;font-weight:700}
+.tv-rating-details summary::-webkit-details-marker{display:none}
+.tv-rating-details summary:after{content:"＋";color:var(--gold);font-size:18px}
+.tv-rating-details[open] summary:after{content:"−"}
+.tv-rating-details summary small{font-size:10px;color:var(--muted);font-weight:400}
+.tv-rating-wrap{width:100%;min-height:175px;overflow:hidden;border-top:1px solid var(--line);padding:8px}
+.tv-technical-widget{width:100%;min-height:155px}
+tv-technical-analysis{display:block;width:100%;min-height:155px}
+
+
+.signal-compare{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 4px}
+.compare-side{min-width:0;border:1px solid var(--line);border-radius:12px;background:rgba(7,18,30,.62);padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.compare-side>small{font-size:10px;color:var(--muted);font-weight:700}.compare-side>strong{font-size:18px;line-height:1.5}
+.compare-side>span{font-size:9px;color:var(--muted);line-height:1.5}
+.compare-signal.buy{color:#42d6a0}.compare-signal.sell{color:#ff7184}.compare-signal.wait{color:#f2c969}
+#tvCompareWidget{min-height:64px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#tvCompareWidget tv-technical-analysis{display:block;width:100%;min-height:60px}
+@media(max-width:390px){.signal-compare{gap:6px}.compare-side{padding:8px}.compare-side>strong{font-size:15px}}
+
+
+.broker-price-box{margin:10px 0 4px;padding:12px;border:1px solid rgba(121,191,255,.2);border-radius:12px;background:rgba(9,25,42,.72)}
+.broker-price-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}
+.broker-price-head strong{font-size:12px}.broker-price-head small{font-size:9px;color:var(--muted)}
+.broker-price-row{display:flex;gap:8px}
+.broker-price-row input{flex:1;min-width:0;background:#081522;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:10px;font-size:14px;direction:ltr;text-align:left}
+.broker-price-row button{border:0;border-radius:8px;background:#245b79;color:white;padding:0 13px;font-weight:700;font-size:11px}
+.broker-price-status{font-size:10px;line-height:1.8;color:var(--muted);margin-top:7px}
+
+
+.trendo-specs{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+.trendo-specs summary{font-size:11px;font-weight:700;color:#9fc9e8;padding:5px 0;cursor:pointer}
+.trendo-spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.trendo-spec-grid span{display:flex;justify-content:space-between;gap:6px;padding:7px 8px;background:rgba(255,255,255,.035);border-radius:7px;font-size:10px;color:var(--muted)}
+.trendo-spec-grid b{color:var(--txt);direction:ltr}
+
+
+.broker-quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.broker-quote-grid label{display:flex;flex-direction:column;gap:5px;font-size:10px;color:var(--muted);font-weight:700}
+.broker-quote-grid input{width:100%;box-sizing:border-box;min-width:0;background:#081522;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:11px 8px;font-size:14px;direction:ltr;text-align:center}
+.broker-price-row button{width:100%;min-height:38px}
+
+
+.calibration-box{margin-top:10px;padding:10px;border:1px solid rgba(115,170,210,.18);border-radius:10px;background:rgba(8,21,34,.5)}
+.calibration-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+.calibration-head span{font-size:10px;color:var(--muted)}
+.calibration-history{display:grid;gap:4px;margin-top:7px}
+.cal-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:5px 7px;border-radius:6px;background:rgba(255,255,255,.035);font-size:10px}
+.cal-row span,.cal-row small{color:var(--muted)}.cal-row b{direction:ltr}
+
+
+.trendo-image-reader{margin-top:10px;padding:10px;border:1px dashed rgba(121,191,255,.35);border-radius:10px;background:rgba(8,21,34,.38)}
+.trendo-image-reader>label{color:#b9d8ef;font-weight:700}
+.trendo-image-reader input[type=file]{font-size:11px;padding:8px;background:#081525}
+.trendo-image-reader .actions{margin-top:7px}
+#trendoOcrStatus{white-space:pre-wrap}
+
+#aliWithdrawals .stat{border:1px solid rgba(232,196,123,.14)}
+#aliWithdrawals .stat strong{font-size:19px}
+#aliWithdrawals .journal-card-amount{color:#e8c47b!important}
+</style><script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-technical-analysis.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>\n<style>
+.journal-cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.journal-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:13px;border:1px solid var(--border,#263b50);border-radius:14px;background:rgba(255,255,255,.025);min-width:0}
+.journal-card-main{min-width:0;display:grid;gap:5px}
+.journal-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.journal-card-symbol{font-weight:800;direction:ltr;unicode-bidi:plaintext}
+.journal-card-meta{font-size:12px;opacity:.72;display:flex;gap:10px;flex-wrap:wrap}
+.journal-card-note{grid-column:1/-1;font-size:12px;line-height:1.7;opacity:.75;overflow-wrap:anywhere}
+.journal-card-amount{font-weight:900;font-size:17px;direction:ltr;white-space:nowrap}
+.journal-card-delete{padding:7px 10px!important;width:auto!important;min-width:54px}
+.journal-empty{padding:16px;text-align:center;opacity:.7}
+@media(min-width:700px){.journal-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand">ALI <span style="color:var(--green)">FOREX</span></div><div class="sub">ALI TRADING DESK · 4H / 1H / 15M / 5M · MANUAL EXECUTION</div></header>
+<div class="news-shortcut" style="max-width:1180px;margin:10px auto;padding:0 14px;text-align:right"><a href="#economicNewsCard" onclick="openNewsPanel();return false;" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#612f35;color:#fff;text-decoration:none;font-weight:700;font-size:13px;border:1px solid #a44b55">🔔 هشدار اخبار اقتصادی <span style="opacity:.8;font-weight:400">· تقویم و اعلان</span></a></div>
+<main>
+
+<section class="wealth-hero">
+ <div class="hero-top">
+  <div>
+   <div class="hero-kicker"><span class="live-dot"></span> ALI FOREX · TRADING TERMINAL</div>
+   <div class="hero-title">سرمایه با <span>انضباط</span> رشد می‌کند.</div>
+   <div class="hero-subtitle">هر معامله یک تصمیم است؛ هر تصمیم باید ثبت، سنجیده و بهتر شود.</div>
+  </div>
+  <div class="hero-emblem"><div class="emblem-ring"><span>₿</span></div><small>FOCUS · DISCIPLINE · GROWTH</small></div>
+ </div>
+ <div class="hero-bottom">
+  <div class="hero-metric"><small>سرمایه فعلی حساب</small><strong id="heroCapital">$35.00</strong><span>سرمایه اولیه + سود و ضرر ثبت‌شده</span><label class="hero-input-label" for="heroInitialInput">سرمایه اولیه ($)</label><input id="heroInitialInput" class="hero-capital-input" type="number" min="0.01" step="0.01" value="33.93" inputmode="decimal" aria-label="سرمایه اولیه به دلار"><button type="button" class="secondary" id="saveHeroCapital" style="margin-top:5px;min-height:32px;padding:5px 9px;font-size:10px">ثبت سرمایه</button><small id="heroCapitalStatus" style="display:block;color:var(--muted);font-size:9px;margin-top:3px">برای ذخیره، مبلغ را وارد و ثبت کن.</small></div>
+  <div class="hero-divider"></div>
+  <div class="hero-metric"><small>سود / ضرر از شروع</small><strong id="heroPnL">$0.00</strong><span>عملکرد ثبت‌شده</span></div>
+  <div class="hero-divider"></div>
+  <div class="hero-metric"><small>حد توقف زیان</small><strong class="hero-limit">$3.00</strong><span>قانون حفاظت از سرمایه</span></div>
+  <div class="hero-stamp">TRADE<br/>SMART</div>
+ </div>
+ <div class="hero-motto"><span>01</span> شکار فرصت؛ نه تعقیب قیمت. <i>— ALI FOREX</i></div>
+</section>
+<section class="card" id="economicNewsCard">
+ <div class="row"><h2>هشدار اخبار اقتصادی</h2><span class="pill" id="newsStatus">آماده دریافت</span></div>
+ <div class="stats">
+  <div class="stat"><small>رویدادهای مهم نزدیک</small><strong id="newsUpcoming">—</strong></div>
+  <div class="stat"><small>وضعیت پنجره خبر</small><strong id="newsRiskState">نامشخص</strong></div>
+ </div>
+ <div class="actions">
+  <button class="good" onclick="refreshEconomicNews()">دریافت تقویم خبرها</button>
+  <button class="secondary" onclick="enableNewsNotifications()">فعال‌سازی اعلان گوشی</button>
+ </div>
+ <div class="note" id="newsWarning">خبرهای با اهمیت بالا و متوسط برای ارزهای نماد انتخاب‌شده بررسی می‌شوند. پنجره هشدار پیش‌فرض: ۳۰ دقیقه قبل تا ۳۰ دقیقه بعد از خبر مهم.</div>
+ <div style="overflow:auto;margin-top:9px">
+  <table><thead><tr><th>زمان محلی</th><th>ارز</th><th>اهمیت</th><th>رویداد</th><th>وضعیت</th></tr></thead><tbody id="economicNewsRows"><tr><td colspan="5">برای دریافت رویدادها، دکمه دریافت تقویم خبرها را بزن.</td></tr></tbody></table>
+ </div>
+ <div class="note">منبع تقویم: ShowMyTrades Economic Calendar API (بدون کلید API؛ به‌روزرسانی هر ۱۵ دقیقه). هشدار فقط وقتی صفحه باز است فعال می‌ماند؛ اعلان گوشی به اجازه مرورگر نیاز دارد. در صورت خطای اتصال یا داده قدیمی، این بخش را قابل اتکا فرض نکن و تقویم را دستی بررسی کن.</div>
+ <div><a href="https://showmytrades.com/tools/economic-calendar" target="_blank" rel="noopener" style="color:var(--blue)">مشاهده تقویم اصلی اخبار اقتصادی</a></div>
+</section>
+
+<section class="card">
+ <div class="row"><h2>مرکز شکار فرصت</h2><span class="pill" id="clock">---</span></div>
+ <div class="grid">
+  <div><label>نماد</label><select id="symbol">
+   <optgroup label="جفت‌ارزهای اصلی">
+   <option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>AUD/USD</option><option>NZD/USD</option><option>USD/CAD</option>
+  </optgroup>
+  <optgroup label="جفت‌ارزهای فرعی">
+   <option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>AUD/JPY</option><option>CAD/JPY</option><option>CHF/JPY</option><option>NZD/JPY</option><option>EUR/AUD</option><option>GBP/AUD</option><option>EUR/CAD</option><option>GBP/CAD</option><option>AUD/CAD</option><option>AUD/NZD</option><option>EUR/CHF</option><option>GBP/CHF</option>
+  </optgroup>
+  <optgroup label="طلا">
+   <option>XAU/USD</option>
+  </optgroup>
+  <optgroup label="رمزارزها">
+   <option>BTC/USD</option><option>ETH/USD</option><option>BNB/USD</option><option>SOL/USD</option><option>XRP/USD</option><option>ADA/USD</option><option>DOGE/USD</option><option>LTC/USD</option><option>AVAX/USD</option><option>LINK/USD</option><option>TRX/USD</option><option>DOT/USD</option><option>BCH/USD</option>
+  </optgroup>
+  </select></div>
+  <div><label>کلید API اول · Twelve Data</label><input id="apiKey" type="password" placeholder="کلید اول خودت"></div>
+  <div><label>کلید API دوم · پشتیبان</label><input id="apiKey2" type="password" placeholder="اختیاری؛ کلید دوم خودت"></div>
+  <div><label>حداقل امتیاز سیگنال</label><select id="threshold"><option value="3" selected>3 · تهاجمی</option><option value="4">4 · متعادل</option><option value="5">5 · محتاط‌تر</option></select></div>
+  <div><label>حداکثر فاصله قیمت از EMA20 در 15M (ATR)</label><select id="pullbackTol"><option value="0.8">0.8</option><option value="1.2" selected>1.2</option><option value="1.6">1.6</option><option value="2">2.0</option></select></div>
+ </div>
+ <div class="actions action-primary"><button class="good" onclick="fetchAndAnalyze()">دریافت ۴ تایم‌فریم و شکار سیگنال</button></div>
+ <div class="actions action-utility">
+  <button class="secondary" onclick="forgetApiKey()">پاک‌کردن کلیدها</button>
+  <button class="secondary" onclick="saveApiKey()">ذخیره هر دو کلید</button>
+  <button class="secondary" onclick="backup()">پشتیبان کامل</button>
+  <button class="secondary" onclick="journalBackup()">پشتیبان ژورنال موفقیت</button>
+ </div>
+ <div class="note">اگر کلید اول به محدودیت سهمیه/اعتبار برسد، درخواست با کلید دوم امتحان می‌شود. هر کاربر باید کلیدهای شخصی خودش را وارد کند؛ کلیدها در فایل پشتیبان صادر نمی‌شوند و داخل فایل برنامه هم قرار ندارند.</div>
+ <div class="msg" id="msg">آماده. هر تحلیل چهار درخواست کندل می‌فرستد. دریافت داده به اینترنت و دسترسی API نیاز دارد.</div>\n <div class="note">پروفایل موتور: تهاجمی · بازارها: جفت‌ارزهای اصلی و فرعی، طلا و رمزارزهای منتخب · تحلیل: 4H / 1H / 15M / 5M · داده: Twelve Data. پشتیبانی هر نماد به فهرست نمادها و سهمیه پلن API بستگی دارد؛ اگر Twelve Data نمادی را نپذیرد، پیام خطا نمایش داده می‌شود. برای رمزارزها، قرارداد، ارزش هر واحد، اسپرد و کمیسیون بروکر را جداگانه بررسی کن؛ تنظیم کمیسیون ۶ دلار/لات فعلی مخصوص شرایط فارکس اعلام‌شده است و نباید خودکار برای کریپتو فرض شود.</div>
+</section>
+
+<section class="card">
+ <h2>سیگنال فعلی</h2>
+ <div class="stats">
+  <div class="stat"><small>تصمیم موتور</small><strong id="signal" class="signal wait">WAIT</strong></div>
+  <div class="stat"><small>قیمت آخرین کندل بسته‌شده 5M</small><strong id="lastPrice">---</strong></div>
+  <div class="stat"><small>قدرت خرید / فروش</small><strong id="scores">---</strong></div>
+  <div class="stat"><small>کیفیت ستاپ</small><strong id="quality">---</strong></div>
+ </div>
+ <div class="stats" style="margin-top:8px">
+  <div class="stat" style="grid-column:1/-1;border-color:rgba(232,196,123,.28)">
+   <small>تشخیص روند کلی بازار · تحلیل چندتایم‌فریمی</small>
+   <strong id="overallTrend" class="signal wait" style="font-size:21px!important">---</strong>
+   <div class="note" id="overallTrendDetail">پس از دریافت داده‌های 4H، 1H و 15M نمایش داده می‌شود.</div>
+  </div>
+ </div>
+ <div class="stats" style="margin-top:8px">
+  <div class="stat"><small>روند 4H</small><strong id="trend4h">---</strong></div>
+  <div class="stat"><small>روند 1H</small><strong id="trend1h">---</strong></div>
+  <div class="stat"><small>اصلاح 15M</small><strong id="pullback15">---</strong></div>
+  <div class="stat"><small>تریگر 5M</small><strong id="trigger5">---</strong></div>
+ </div>
+ <div class="stats" style="margin-top:8px">
+  <div class="stat"><small>RSI 5M / RSI 15M</small><strong id="rsi">---</strong></div>
+  <div class="stat"><small>ADX 5M</small><strong id="adx">---</strong></div>
+ </div>
+ <div class="stats" style="margin-top:8px">
+  <div class="stat"><small>وضعیت FVG در 5M</small><strong id="fvgStatus">---</strong></div>
+  <div class="stat"><small>تأیید FVG</small><strong id="fvgConfirm">---</strong></div>
+ </div>
+ <div class="stats" style="margin-top:8px">
+  <div class="stat"><small>مدت اعتبار سیگنال</small><strong id="signalValidity" class="wait">منتظر تحلیل</strong></div>
+  <div class="stat"><small>زمان انقضای سیگنال</small><strong id="signalExpiryClock">---</strong></div>
+ </div>
+ <div class="note" id="signalValidityNote">سیگنال BUY/SELL بر اساس کندل بسته‌شده 5M معتبر است و با بسته‌شدن کندل 5M بعدی منقضی می‌شود؛ پس از آن تحلیل تازه بگیر.</div>
+ <div class="signal-compare" id="signalCompare">
+  <div class="compare-side engine-side"><small>موتور ALI FOREX</small><strong id="engineCompareSignal" class="compare-signal wait">منتظر تحلیل</strong><span id="engineCompareMeta">Twelve Data · چهار تایم‌فریم</span></div>
+  <div class="compare-side tv-side"><small>TradingView · مستقل</small><div id="tvCompareWidget"><tv-technical-analysis symbol="FX:EURUSD" interval="15m" theme="dark" display-mode="compact" locale="en"></tv-technical-analysis></div><span id="tvCompareMeta">رتبه‌بندی تکنیکال TradingView</span></div>
+ </div>
+ <div class="note">مقایسه برای نماد انتخاب‌شده است. رتبه‌بندی TradingView داخل ویجت خودش نمایش داده می‌شود؛ مقدار آن مستقیماً از ویجت خوانده نمی‌شود و وارد امتیاز موتور نیست.</div>
+ <div class="broker-price-box">
+  <div class="broker-price-head"><strong>قیمت اجرای بروکر · Trendo</strong><small>مرجع ورود و خروج واقعی</small></div>
+  <div class="broker-quote-grid">
+   <label>ASK · قیمت خرید<input id="trendoAskInput" type="number" inputmode="decimal" step="0.01" placeholder="مثلاً 46826.25"></label>
+   <label>BID · قیمت فروش<input id="trendoBidInput" type="number" inputmode="decimal" step="0.01" placeholder="مثلاً 46821.25"></label>
+  </div>
+  <div class="trendo-image-reader">
+   <label for="trendoQuoteImage">خواندن قیمت از تصویر Trendo (اسکرین‌شات خرید و فروش)</label>
+   <input id="trendoQuoteImage" type="file" accept="image/*" style="display:none">
+   <input id="trendoCameraImage" type="file" accept="image/*" capture="environment" style="display:none">
+   <div class="actions">
+    <button type="button" class="secondary" id="chooseTrendoGallery">انتخاب اسکرین‌شات از گالری</button>
+    <button type="button" class="secondary" id="captureTrendoCamera">گرفتن عکس با دوربین</button>
+   </div>
+   <div class="actions"><button type="button" class="secondary" id="readTrendoImage">خواندن اعداد از عکس</button><button type="button" class="secondary" id="clearTrendoImage">پاک‌کردن عکس</button></div>
+   <img id="trendoQuotePreview" alt="پیش‌نمایش تصویر قیمت Trendo" style="display:none;max-width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin-top:8px">
+   <div id="trendoOcrStatus" class="broker-price-status">عکس را انتخاب کن؛ اعداد تشخیص‌داده‌شده داخل فیلدهای ASK/BID قرار می‌گیرند تا بررسی و تأیید کنی. ورود دستی همیشه فعال است.</div>
+  </div>
+  <div class="broker-price-row"><button type="button" id="applyTrendoPrice">اعمال قیمت‌های Trendo</button></div>
+  <div id="trendoSpreadInfo" class="broker-price-status">اسپرد پس از واردکردن ASK و BID محاسبه می‌شود.</div>
+  <div id="brokerPriceStatus" class="broker-price-status">قیمت Trendo هنوز ثبت نشده؛ سطوح فعلی بر اساس داده تحلیلی Twelve Data هستند.</div>
+  <div class="broker-price-status" style="color:var(--gold)">قانون موتور: اختلاف فید و اسپرد فقط ثبت و هشدار داده می‌شوند؛ به‌تنهایی BUY/SELL را به WAIT تبدیل نمی‌کنند.</div>
+  <div class="calibration-box">
+   <div class="calibration-head"><strong>حافظه اختلاف قیمت هر نماد</strong><span id="calibrationCount">۰ نمونه</span></div>
+   <div id="calibrationSummary" class="broker-price-status">با ثبت هم‌زمان قیمت Twelve Data و ASK/BID ترندو، اختلاف این نماد ذخیره می‌شود.</div>
+   <div id="calibrationHistory" class="calibration-history"></div>
+  </div>
+ <details class="trendo-specs"><summary>مشخصات تأییدشده نماد در Trendo</summary>
+  <div class="trendo-spec-grid">
+   <span>نماد <b>BTCUSD</b></span><span>اعشار <b>2</b></span>
+   <span>اندازه قرارداد <b>1</b></span><span>مارجین <b>0.01</b></span>
+   <span>اندازه تیک <b>$1</b></span><span>ارزش تیک <b>$1</b></span>
+   <span>حداقل فاصله SL/TP <b>$10</b></span><span>ساعات <b>وقفه روزانه کوتاه</b></span>
+  </div>
+  <div class="broker-price-status">این مشخصات فقط برای BTCUSD هستند. ساعت‌های نمایش‌داده‌شده در تصویر باید با زمان سرور بروکر تفسیر شوند.</div>
+ </details>
+ </div>
+ <div class="signal-plan">
+  <div class="row"><h3>جدول برنامه ورود و خروج</h3><span class="muted" id="planStatus">منتظر تحلیل</span></div>
+  <div style="overflow:auto">
+   <table class="plan-table">
+    <thead><tr><th>مرحله</th><th>قیمت</th><th>فاصله از ورود</th><th>توضیح</th></tr></thead>
+    <tbody>
+     <tr><td><strong>ورود پیشنهادی</strong></td><td id="entryPrice" class="plan-entry">---</td><td>—</td><td>BUY: ASK ترندو · SELL: BID ترندو</td></tr>
+     <tr><td><strong>حد ضرر · SL</strong></td><td id="sl" class="plan-stop">---</td><td id="slDistance">---</td><td>سطح اجرایی؛ خروج BUY با BID و خروج SELL با ASK</td></tr>
+     <tr><td><strong>هدف اول · TP1</strong></td><td id="tp" class="plan-target">---</td><td id="tpDistance">---</td><td>هدف اجرایی با قیمت سمت مقابل مظنه</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="plan-foot">
+   <span>ریسک تا SL: <b id="planRisk">---</b></span>
+   <span>بازده تا TP1: <b id="planReward">---</b></span>
+   <span>نسبت R:R: <b id="planRR">---</b></span>
+  </div>
+ </div>
+ <div class="signal-plan trendo-execution-plan">
+  <div class="row"><h3>برنامه اجرای جداگانه · Trendo</h3><span class="muted" id="trendoPlanStatus">منتظر قیمت ASK/BID</span></div>
+  <div class="note">این جدول در کنار سیگنال موتور است؛ جدول بالا و سیگنال اصلی تغییر نمی‌کنند.</div>
+  <div style="overflow:auto">
+   <table class="plan-table">
+    <thead><tr><th>مرحله</th><th>قیمت اجرایی</th><th>فاصله</th><th>مبنای قیمت</th></tr></thead>
+    <tbody>
+     <tr><td><strong>ورود Trendo</strong></td><td id="trendoEntryPrice" class="plan-entry">---</td><td>—</td><td id="trendoEntryBasis">BUY: ASK · SELL: BID</td></tr>
+     <tr><td><strong>حد ضرر Trendo · SL</strong></td><td id="trendoSL" class="plan-stop">---</td><td id="trendoSLDistance">---</td><td id="trendoSLBasis">خروج BUY با BID · خروج SELL با ASK</td></tr>
+     <tr><td><strong>هدف اول Trendo · TP1</strong></td><td id="trendoTP" class="plan-target">---</td><td id="trendoTPDistance">---</td><td id="trendoTPBasis">خروج BUY با BID · خروج SELL با ASK</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="plan-foot">
+   <span>ریسک Trendo: <b id="trendoRisk">---</b></span>
+   <span>بازده Trendo: <b id="trendoReward">---</b></span>
+   <span>نسبت R:R: <b id="trendoRR">---</b></span>
+  </div>
+ </div>
+ <canvas id="chart" width="900" height="300"></canvas>
+ <div class="chart-legend">
+  <span><i style="background:#42d6a0"></i> حمایت</span><span><i style="background:#ff7184"></i> مقاومت</span><span><i style="background:#f5f7fb"></i> قیمت</span><span><i style="background:#b38cff"></i> ناحیه FVG</span>
+ </div>
+ <div class="sr-panel" id="srPanel">
+  <div class="sr-side"><strong class="sr-title support-title">حمایت‌ها</strong><div id="supportLevels" class="sr-list"><span>—</span></div></div>
+  <div class="sr-side"><strong class="sr-title resistance-title">مقاومت‌ها</strong><div id="resistanceLevels" class="sr-list"><span>—</span></div></div>
+ </div>
+ <div class="pa-legend">
+  <span><b class="bo">BO</b> شکست</span><span><b class="pb">PB</b> پولبک</span><span><b class="ff">FF</b> شکست جعلی</span>
+ </div>
+ <div class="pa-events" id="paEvents">رویداد پرایس‌اکشن پس از دریافت داده نمایش داده می‌شود.</div>
+ <div class="note" id="livePriceInfo">قیمت لحظه‌ای و سطوح حمایت/مقاومت پس از دریافت داده تازه نمایش داده می‌شوند.</div>
+ <div class="note">سیگنال‌ها امتیازی و نسبتاً منعطف‌اند؛ WAIT فقط وقتی صادر می‌شود که برتری جهت‌دار کافی نباشد، داده ناقص/کهنه باشد یا بازار در وضعیت نامناسب باشد. BUY/SELL پیشنهاد قطعی یا تضمین سود نیست.</div>
+</section>
+
+
+
+
+
+<section class="card" id="signalPerformanceCard">
+ <div class="row"><h2>دفتر ثبت و ارزیابی سیگنال‌ها</h2><span class="pill">محلی روی گوشی</span></div>
+ <div class="stats">
+  <div class="stat"><small>سیگنال‌های ثبت‌شده</small><strong id="sigCount">0</strong></div>
+  <div class="stat"><small>نتیجه‌های تعیین‌شده</small><strong id="sigResolved">0</strong></div>
+  <div class="stat"><small>نرخ برد سیگنال‌ها</small><strong id="sigWinRate">—</strong></div>
+  <div class="stat"><small>سیگنال‌های تکراری حذف‌شده</small><strong id="sigDupes">0</strong></div>
+ </div>
+ <div class="note" id="regimeNotice">وضعیت بازار پس از تحلیل نمایش داده می‌شود. تشخیص رنج صرفاً هشدار است و موتور تهاجمی را خودکار خاموش نمی‌کند.</div>
+ <div class="row" style="gap:8px;flex-wrap:wrap">
+  <button class="good" onclick="markLatestSignal('WIN')">آخرین سیگنال موفق بود</button>
+  <button class="secondary" onclick="markLatestSignal('LOSS')">آخرین سیگنال ناموفق بود</button>
+  <button class="secondary" onclick="exportSignalLog()">خروجی سیگنال‌ها CSV</button>
+ </div>
+ <div style="overflow:auto;margin-top:10px">
+  <table><thead><tr><th>زمان</th><th>نماد</th><th>جهت</th><th>امتیاز</th><th>وضعیت بازار</th><th>نتیجه</th></tr></thead><tbody id="signalLogRows"><tr><td colspan="6">هنوز سیگنالی ثبت نشده است.</td></tr></tbody></table>
+ </div>
+
+ <details class="card" id="enginePerformanceCompare" style="margin-top:10px">
+  <summary style="cursor:pointer;font-weight:700">ارزیابی موتور با ژورنال <span id="cmpBadge" class="muted">· خلاصه</span></summary>
+  <div class="stats" style="margin-top:10px">
+   <div class="stat"><small>سیگنال‌ها</small><strong id="cmpSignals">۰</strong></div>
+   <div class="stat"><small>برد / باخت تأییدشده</small><strong id="cmpWinLoss">—</strong></div>
+   <div class="stat"><small>درصد برد</small><strong id="cmpWinRate">—</strong></div>
+   <div class="stat"><small>تطبیق احتمالی ژورنال</small><strong id="cmpMatched">۰</strong></div>
+  </div>
+  <div class="note" id="cmpExplanation">تطبیق بر اساس نماد و زمان انجام می‌شود؛ موارد احتمالی قطعی نیستند.</div>
+  <div style="overflow:auto;margin-top:8px">
+   <table><thead><tr><th>نماد</th><th>سیگنال</th><th>تطبیق ژورنال</th><th>خالص ژورنال</th><th>برد سیگنال</th></tr></thead>
+   <tbody id="cmpSymbolRows"><tr><td colspan="5">پس از ثبت داده، گزارش نمایش داده می‌شود.</td></tr></tbody>
+  </table>
+  </div>
+ </details>
+ <div class="note">ثبت نتیجه را فقط پس از بسته‌شدن معامله انجام بده. این پنل نتیجه معامله را خودکار از بروکر نمی‌خواند؛ نتیجه را دستی تأیید می‌کنی. تقویم خبری زنده نیز هنوز متصل نیست؛ پیش از معامله خبرهای پراثر را جداگانه بررسی کن.</div>
+</section>
+
+<section class="card">
+ <h2>هزینه و مدیریت سرمایه</h2>
+ <div class="grid">
+  <div><label>سرمایه حساب ($)</label><input id="capital" type="number" value="35" min="1" step=".01"></div>
+  <div><label>ریسک هدف هر معامله (%)</label><input id="risk" type="number" value="0.5" min=".1" max="2" step=".1"></div>
+  <div><label>حجم لات</label><input id="lotSize" type="number" value="0.01" min=".01" step=".01"></div>
+  <div><label>کمیسیون رفت‌وبرگشت هر لات ($)</label><input id="commissionPerLot" type="number" value="6" min="0" step=".1"></div>
+  <div><label>اسپرد تخمینی (پیپ)</label><input id="spreadPips" type="number" value="0" min="0" step=".1"></div>
+  <div><label>ارزش هر پیپ برای 1 لات ($)</label><input id="pipValue" type="number" placeholder="برای محاسبه خالص وارد کن" min="0" step=".01"></div>
+  <div><label>ضریب ATR حد ضرر</label><input id="atrMult" type="number" value="1.3" min=".5" max="4" step=".1"></div>
+  <div><label>هدف R</label><select id="targetR"><option>1.2</option><option selected>1.5</option><option>2</option></select></div>
+ </div>
+ <div class="stats" style="margin-top:9px">
+  <div class="stat"><small>بودجه ریسک هدف</small><strong id="riskCash">$0.18</strong></div>
+  <div class="stat"><small>کمیسیون 0.01 لات</small><strong id="commissionCost">$0.06</strong></div>
+  <div class="stat"><small>هزینه اسپرد تخمینی</small><strong id="spreadCost">---</strong></div>
+  <div class="stat"><small>سود خالص هدف تخمینی</small><strong id="netTarget">نیازمند ارزش پیپ</strong></div>
+ </div>
+ <div class="note">کمیسیون بر اساس اطلاعات اعلام‌شده تو محاسبه می‌شود: ۶ دلار برای هر لات در رفت‌وبرگشت؛ پس ۰٫۰۱ لات = ۰٫۰۶ دلار. ارزش پیپ، اسپرد واقعی، لغزش، سواپ و مشخصات قرارداد در بروکر ممکن است متفاوت باشند. برای XAU/USD ارزش تیک/قرارداد را به‌جای حدس‌زدن باید از مشخصات نماد Trendo وارد کنی.</div>
+</section>
+
+<section class="card">
+ <h2>نمودار زنده TradingView</h2>
+ <div class="grid">
+  <div><label>نماد نمودار</label><select id="tvSymbol" onchange="updateTVChart()"><optgroup label="جفت‌ارزهای اصلی"><option value="FX:EURUSD">EUR/USD</option><option value="FX:GBPUSD">GBP/USD</option><option value="FX:USDJPY">USD/JPY</option><option value="FX:USDCHF">USD/CHF</option><option value="FX:AUDUSD">AUD/USD</option><option value="FX:NZDUSD">NZD/USD</option><option value="FX:USDCAD">USD/CAD</option></optgroup>
+  <optgroup label="جفت‌ارزهای فرعی"><option value="FX:EURGBP">EUR/GBP</option><option value="FX:EURJPY">EUR/JPY</option><option value="FX:GBPJPY">GBP/JPY</option><option value="FX:AUDJPY">AUD/JPY</option><option value="FX:CADJPY">CAD/JPY</option><option value="FX:NZDJPY">NZD/JPY</option><option value="FX:EURAUD">EUR/AUD</option><option value="FX:GBPAUD">GBP/AUD</option><option value="FX:EURCAD">EUR/CAD</option><option value="FX:GBPCAD">GBP/CAD</option></optgroup>
+  <optgroup label="طلا و نقره"><option value="OANDA:XAUUSD">Gold XAU/USD</option><option value="OANDA:XAGUSD">Silver XAG/USD</option></optgroup>
+  <optgroup label="رمزارزها"><option value="BINANCE:BTCUSDT">BTC/USDT</option><option value="BINANCE:ETHUSDT">ETH/USDT</option><option value="BINANCE:BNBUSDT">BNB/USDT</option><option value="BINANCE:SOLUSDT">SOL/USDT</option><option value="BINANCE:XRPUSDT">XRP/USDT</option><option value="BINANCE:ADAUSDT">ADA/USDT</option><option value="BINANCE:DOGEUSDT">DOGE/USDT</option><option value="BINANCE:LTCUSDT">LTC/USDT</option></optgroup></select></div>
+  <div><label>تایم‌فریم نمودار</label><select id="tvInterval" onchange="updateTVChart()"><option value="5">5 دقیقه</option><option value="15" selected>15 دقیقه</option><option value="60">1 ساعت</option><option value="240">4 ساعت</option></select></div>
+ </div>
+ <div style="margin-top:10px;border:1px solid var(--line);border-radius:11px;overflow:hidden"><iframe id="tvFrame" title="TradingView chart" src="https://www.tradingview.com/widgetembed/?symbol=FX%3AEURUSD&interval=15&theme=dark&style=1&locale=en&hideideas=true&withdateranges=true" loading="lazy"></iframe></div>
+ <details class="tv-rating-details">
+  <summary><span>تأیید مستقل TradingView</span><small>خلاصه سیگنال تکنیکال</small></summary>
+  <div class="tv-rating-wrap"><div id="tvTechnicalWidget" class="tv-technical-widget"><tv-technical-analysis symbol="FX:EURUSD" interval="15m" theme="dark" display-mode="gauge" locale="en"></tv-technical-analysis></div></div>
+  <div class="note">رتبه‌بندی مستقل TradingView از Strong Sell تا Strong Buy؛ برای مقایسه چشمی است و فعلاً مستقیماً وارد امتیاز موتور نمی‌شود.</div>
+ </details>
+ <div class="note">موتور اصلی همچنان کندل‌های Twelve Data را تحلیل می‌کند. رتبه‌بندی TradingView صرفاً تأیید مستقل است و قیمت دو منبع ممکن است متفاوت باشد.</div>
+</section>
+
+<section class="card">
+ <h2>داده و وضعیت اتصال</h2>
+ <div class="stats">
+  <div class="stat"><small>کندل‌های دریافت‌شده</small><strong id="barCount">---</strong></div>
+  <div class="stat"><small>زمان آخرین کندل بسته</small><strong id="barTime">---</strong></div>
+  <div class="stat"><small>اعتبار داده</small><strong id="dataFresh">---</strong></div>
+  <div class="stat"><small>مصرف درخواست این تحلیل</small><strong>4 API calls</strong></div>
+ </div>
+ <div class="note">Twelve Data برای هر تایم‌فریم یک درخواست /time_series می‌گیرد. سهمیه و پوشش نماد به پلن حساب بستگی دارد؛ چهار درخواست در هر تحلیل مصرف می‌شود. <a href="https://twelvedata.com/pricing" target="_blank" style="color:var(--blue)">بررسی پلن و سهمیه</a></div>
+</section>
+
+<section class="card">
+ <h2>پشتیبان و انتقال اطلاعات</h2>
+ <div class="actions"><button onclick="backup()">خروجی پشتیبان JSON</button><button class="secondary" onclick="$('restoreFile').click()">بازیابی پشتیبان</button></div>
+ <div class="actions"><button class="secondary" onclick="exportTrades()">خروجی معاملات CSV</button><button class="danger" onclick="clearData()">پاک‌کردن داده‌ها</button></div>
+ <input id="restoreFile" type="file" accept=".json" style="display:none"> 
+ <div class="actions action-utility">
+  <button type="button" class="secondary" onclick="$('journalBackupFile').click()">بازیابی پشتیبان ژورنال موفقیت</button>
+  <input id="journalBackupFile" type="file" accept=".json,application/json" style="display:none" onchange="if(this.files[0])importJournalBackupFile(this.files[0]);this.value=''">
+ </div>
+ <div class="note">داده‌ها در حافظه محلی همین مرورگر ذخیره می‌شوند. برای انتقال به گوشی دیگر، فلش یا کامپیوتر، مرتب پشتیبان JSON بگیر. پاک‌کردن داده‌های مرورگر یا بازکردن فایل در مرورگر/مبدأ متفاوت ممکن است به داده‌های محلی قبلی دسترسی ندهد.</div>
+</section>
+
+<section class="card" id="aliJournal">
+ <div class="row"><div><h2>ژورنال موفقیت فارکس · ALI FOREX JOURNAL</h2><small class="muted">ثبت معاملات، عملکرد هفتگی و ماهانه</small></div><span class="badge" style="background:#173d32;color:#5ce0ad;padding:6px 10px;border-radius:20px">شخصی</span></div>
+ <div class="stats" style="margin-top:14px">
+  <div class="stat"><small>سود / ضرر امروز</small><strong id="jToday">$0.00</strong><small id="jTodayDate">---</small></div>
+  <div class="stat"><small>عملکرد این هفته</small><strong id="jWeek">$0.00</strong><small>از شنبه تا امروز</small></div>
+  <div class="stat"><small>عملکرد این ماه</small><strong id="jMonth">$0.00</strong><small id="jMonthName">---</small></div>
+  <div class="stat"><small>کل ژورنال</small><strong id="jTotal">$0.00</strong><small id="jCount">۰ معامله</small></div>
+ </div>
+ <div class="notice" style="margin-top:12px">تاریخ امروز به‌صورت پیش‌فرض درج می‌شود. برای معاملات گذشته، تاریخ شمسی را دستی تغییر بده (مثلاً ۱۴۰۵/۰۹/۲۰).</div>
+ <h3 style="margin-top:18px">سرمایه و کنترل افت حساب</h3>
+ <div class="grid">
+  <div><label>سرمایه اولیه ($)</label><input id="jInitialCapital" type="number" min="0.01" step="0.01" value="35"></div>
+  <div><label>تاریخ شروع محاسبه</label><input id="jStartDate" type="date"></div>
+ </div>
+ <div class="stats" style="margin-top:10px">
+  <div class="stat"><small>سرمایه اولیه</small><strong id="jBaseCapital">$35.00</strong></div>
+  <div class="stat"><small>سود / ضرر از شروع</small><strong id="jSinceStart">$0.00</strong></div>
+  <div class="stat"><small>سرمایه فعلی محاسباتی</small><strong id="jCurrentCapital">$35.00</strong></div>
+  <div class="stat"><small>حد مجاز ضرر</small><strong>$3.00</strong></div>
+ </div>
+ <div id="jRiskLock" class="notice" style="margin-top:10px;border:1px solid #26734d">وضعیت حساب: مجاز به معامله آزمایشی تا زمانی که زیان تجمعی به ۳ دلار نرسیده باشد.</div>
+ <div class="card" id="aliWithdrawals" style="margin-top:12px;border:1px solid rgba(232,196,123,.24)">
+  <div class="row"><h3 style="margin:0">برداشت از Trendo</h3><span class="pill">ثبت مستقل از سود و ضرر</span></div>
+  <div class="stats" style="margin-top:10px">
+   <div class="stat"><small>مجموع برداشت از شروع</small><strong id="jWithdrawTotal">$0.00</strong></div>
+   <div class="stat"><small>موجودی پس از برداشت‌ها</small><strong id="jBalanceAfterWithdrawals">$35.00</strong></div>
+  </div>
+  <div class="grid" style="margin-top:10px">
+   <div><label for="withdrawAmount">مبلغ برداشت (دلار)</label><input id="withdrawAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="مثلاً 10 یا 109"></div>
+   <div><label for="withdrawDate">تاریخ برداشت</label><input id="withdrawDate" type="date"></div>
+   <div style="grid-column:1/-1"><label for="withdrawNote">توضیحات (اختیاری)</label><input id="withdrawNote" type="text" placeholder="مثلاً برداشت سود از Trendo"></div>
+  </div>
+  <div class="actions"><button type="button" class="good" onclick="withdrawalAdd()">ثبت برداشت و کسر از سرمایه</button></div>
+  <div class="note" id="withdrawMsg">برداشت فقط از موجودی حساب کم می‌شود و در آمار سود/ضرر معاملات یا حد توقف زیان محاسبه نمی‌شود.</div>
+  <h3 style="margin-top:14px">سوابق برداشت</h3>
+  <div id="withdrawalRows" class="journal-cards"><div class="journal-empty">هنوز برداشتی ثبت نشده است.</div></div>
+ </div>
+
+ <details class="card" id="journalLensImport" style="margin:12px 0" open>
+  <summary style="cursor:pointer;font-weight:700">ورود معاملات با متن Google Lens</summary>
+  <p class="muted">متن کپی‌شده از Google Lens را بچسبان. معاملات قبل از ثبت جداگانه نمایش داده می‌شوند. تاریخ روز معاملات را در فیلد تاریخ شمسی فرم ژورنال تعیین کن.</p>
+  <label for="journalLensText">متن کپی‌شده از Google Lens</label>
+  <textarea id="journalLensText" rows="7" dir="auto" placeholder="BITCOIN Buy 0.01&#10;$0.88&#10;47955.92 → 48043.66&#10;21:53:25&#10;&#10;بیت کوین فروش ۰٫۰۱&#10;۱٫۳۴ دلار&#10;۴۸۳۱۱٫۱۵ → ۴۸۱۷۷٫۲۹&#10;۱۲:۳۰:۴۱"></textarea>
+  <div class="actions">
+   <button type="button" class="secondary" onclick="journalLensParse()">استخراج و پیش‌نمایش معاملات</button>
+   <button type="button" class="secondary" onclick="journalLensClear()">پاک‌کردن متن</button>
+  </div>
+  <div id="journalLensStatus" class="note">مبالغ دقیقاً مطابق متن Lens ثبت می‌شوند؛ کمیسیون دوباره کسر نخواهد شد.</div>
+  <div style="overflow:auto"><table><thead><tr><th>نماد</th><th>جهت</th><th>حجم</th><th>سود/ضرر</th><th>ساعت</th><th>قیمت ورود ← خروج</th></tr></thead><tbody id="journalLensPreview"><tr><td colspan="6">هنوز معامله‌ای استخراج نشده است.</td></tr></tbody></table></div>
+  <button type="button" class="good" id="journalLensCommitBtn" onclick="commitJournalLensTrades()" disabled>تأیید و ثبت معاملات در ژورنال</button>
+ </details>
+ <h3 style="margin-top:18px">ثبت معامله در ژورنال</h3>
+ <div class="grid">
+  <div><label>نام ارز / نماد</label><select id="jSymbol">
+   <optgroup label="فارکس اصلی"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>USD/CAD</option><option>AUD/USD</option><option>NZD/USD</option></optgroup>
+   <optgroup label="فارکس فرعی"><option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>AUD/JPY</option><option>CAD/JPY</option><option>CHF/JPY</option><option>NZD/JPY</option><option>EUR/AUD</option><option>GBP/AUD</option><option>EUR/CAD</option><option>GBP/CAD</option><option>AUD/CAD</option><option>AUD/NZD</option><option>EUR/CHF</option><option>GBP/CHF</option></optgroup>
+   <optgroup label="فلزات"><option>XAU/USD</option><option>XAG/USD</option></optgroup>
+   <optgroup label="رمزارزها"><option>BTC/USD</option><option>ETH/USD</option><option>BNB/USD</option><option>SOL/USD</option><option>XRP/USD</option><option>ADA/USD</option><option>DOGE/USD</option><option>LTC/USD</option><option>AVAX/USD</option><option>LINK/USD</option><option>TRX/USD</option><option>DOT/USD</option><option>BCH/USD</option></optgroup>
+  </select></div>
+  <div><label>جهت معامله</label><select id="jSide"><option value="BUY">خرید BUY</option><option value="SELL">فروش SELL</option><option value="">نامشخص</option></select></div>
+  <div><label>نتیجه معامله</label><select id="jResult"><option value="profit">سود</option><option value="loss">ضرر</option></select></div>
+  <div><label>مبلغ سود / ضرر (دلار)</label><input id="jAmount" type="number" min="0.01" step="0.01" placeholder="مثلاً 1.50"></div>
+  <div><label>تاریخ شمسی</label><input id="jDate" type="text" inputmode="text" dir="ltr" placeholder="1405/09/20" aria-label="تاریخ شمسی معامله"></div>
+  <div style="grid-column:1/-1"><label>توضیحات معامله (اختیاری)</label><input id="jNote" type="text" placeholder="مثلاً ورود بر اساس شکست مقاومت"></div>
+ </div>
+ <div class="actions"><button class="good" onclick="journalAdd()">ثبت در ژورنال</button><button class="secondary" onclick="journalExportExcel()">خروجی اکسل (.xls)</button><button class="secondary" onclick="journalExport()">خروجی CSV</button></div>
+ <div class="row" style="margin-top:18px"><h3>سوابق ژورنال موفقیت</h3><button class="secondary" style="width:auto" onclick="journalBackup()">پشتیبان ژورنال</button></div>
+ <div id="journalRows" class="journal-cards"><div class="journal-empty">هنوز معامله‌ای ثبت نشده است.</div></div>
+ <div class="actions"><button class="danger" onclick="journalClear()">پاک‌کردن ژورنال</button></div>
+ <div id="journalMsg" class="notice">اطلاعات ژورنال روی همین دستگاه ذخیره می‌شود.</div>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);let candles=[],lastAnalysis=null,liveQuote=null,signalExpiresAt=null,signalValidityTimer=null;
+const KEY='pfx_pro_settings';
+function settings(){return {capital:+$('capital').value||35,risk:+$('risk').value||.5,lot:+$('lotSize').value||.01,commission:+$('commissionPerLot').value||6,spread:+$('spreadPips').value||0,pipValue:+$('pipValue').value||0,atrMult:+$('atrMult').value||1.3,targetR:+$('targetR').value||1.5,threshold:+$('threshold').value||4,pullbackTol:+$('pullbackTol').value||1.2}}
+function saveSettings(){localStorage.setItem(KEY,JSON.stringify(settings()));updateCosts()}
+function loadSettings(){try{let s=JSON.parse(localStorage.getItem(KEY)||'{}');let map={capital:'capital',risk:'risk',lot:'lotSize',commission:'commissionPerLot',spread:'spreadPips',pipValue:'pipValue',atrMult:'atrMult',targetR:'targetR',threshold:'threshold',pullbackTol:'pullbackTol'};Object.entries(map).forEach(([k,id])=>{if(s[k]!=null)$(id).value=s[k]})}catch(e){}updateCosts()}
+function ema(a,p){let k=2/(p+1),out=[],v=a[0];a.forEach((x,i)=>{v=i===0?x:x*k+v*(1-k);out.push(v)});return out}
+function rsi(a,p=14){let out=Array(a.length).fill(50);if(a.length<=p)return out;let g=0,l=0;for(let i=1;i<=p;i++){let d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=p;l/=p;out[p]=l===0?100:100-100/(1+g/l);for(let i=p+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;out[i]=l===0?100:100-100/(1+g/l)}return out}
+function atr(b,p=14){let tr=b.map((x,i)=>i?Math.max(x.high-x.low,Math.abs(x.high-b[i-1].close),Math.abs(x.low-b[i-1].close)):x.high-x.low);return ema(tr,p)}
+function dmi(b,p=14){let tr=[],plus=[],minus=[];b.forEach((x,i)=>{if(!i){tr.push(x.high-x.low);plus.push(0);minus.push(0)}else{let q=b[i-1],u=x.high-q.high,d=q.low-x.low;tr.push(Math.max(x.high-x.low,Math.abs(x.high-q.close),Math.abs(x.low-q.close)));plus.push(u>d&&u>0?u:0);minus.push(d>u&&d>0?d:0)}});let at=ema(tr,p),pdm=ema(plus,p),mdm=ema(minus,p),dx=at.map((v,i)=>{let a=v?100*pdm[i]/v:0,c=v?100*mdm[i]/v:0;return a+c?100*Math.abs(a-c)/(a+c):0});return {adx:ema(dx,p),pdi:at.map((v,i)=>v?100*pdm[i]/v:0),mdi:at.map((v,i)=>v?100*mdm[i]/v:0)}}
+const API_KEYS_STORAGE='ali_forex_twelve_data_keys_v1';
+function getApiKeys(){
+ let keys=[];
+ try{keys=JSON.parse(localStorage.getItem(API_KEYS_STORAGE)||'[]')}catch(e){}
+ if(!Array.isArray(keys))keys=[];
+ if(!keys[0]){
+  const legacy=localStorage.getItem('pfx_api_key');
+  if(legacy)keys[0]=legacy;
+ }
+ return keys.map(x=>String(x||'').trim()).filter(Boolean).slice(0,2);
+}
+function saveApiKey(){
+ const k1=$('apiKey').value.trim(),k2=$('apiKey2')?.value.trim()||'';
+ if(!k1&&!k2)return setMsg('حداقل یک کلید API وارد کن.');
+ localStorage.setItem(API_KEYS_STORAGE,JSON.stringify([k1,k2]));
+ if(k1)localStorage.setItem('pfx_api_key',k1);else localStorage.removeItem('pfx_api_key');
+ setMsg('کلیدهای API روی همین دستگاه ذخیره شدند. کلیدها در پشتیبان صادر نمی‌شوند.');
+}
+function forgetApiKey(){
+ localStorage.removeItem(API_KEYS_STORAGE);localStorage.removeItem('pfx_api_key');
+ $('apiKey').value='';if($('apiKey2'))$('apiKey2').value='';
+ setMsg('هر دو کلید API از حافظه این دستگاه پاک شدند.');
+}
+async function fetchJsonWithKeyFallback(url){
+ const keys=getApiKeys();
+ if(!keys.length)throw new Error('ابتدا حداقل یک کلید API وارد و ذخیره کن.');
+ let lastError=null;
+ for(let i=0;i<keys.length;i++){
+  try{
+   const r=await fetch(url,{headers:{'Authorization':'apikey '+keys[i]}});
+   let j;try{j=await r.json()}catch(_){throw new Error('پاسخ Twelve Data قابل خواندن نیست.')}
+   if(!r.ok||j.status==='error'||j.code||j.message&&!j.values&&!j.close){
+    throw new Error(j.message||j.code||('HTTP '+r.status));
+   }
+   return {json:j,keyIndex:i};
+  }catch(e){lastError=e;}
+ }
+ throw new Error('هر دو کلید API ناموفق بودند: '+(lastError?.message||'خطای نامشخص'));
+}
+function setMsg(s){$('msg').textContent=s}
+async function getSeries(symbol,interval){
+ const url='https://api.twelvedata.com/time_series?symbol='+encodeURIComponent(symbol)+'&interval='+interval+'&outputsize=220&timezone=UTC';
+ const {json:j}=await fetchJsonWithKeyFallback(url);
+ if(!j.values)throw new Error(j.message||j.code||'داده کندل دریافت نشد');
+ let a=j.values.map(x=>({datetime:x.datetime,open:+x.open,high:+x.high,low:+x.low,close:+x.close}))
+  .filter(x=>[x.open,x.high,x.low,x.close].every(Number.isFinite)).sort((x,y)=>x.datetime.localeCompare(y.datetime));
+ if(a.length<60)throw new Error(interval+': تاریخچه کافی دریافت نشد');return a;
+}
+async function getLiveQuote(symbol){
+ const url='https://api.twelvedata.com/quote?symbol='+encodeURIComponent(symbol)+'&timezone=UTC';
+ const {json:j}=await fetchJsonWithKeyFallback(url);
+ if(!j.close)throw new Error(j.message||'قیمت لحظه‌ای در دسترس نیست');
+ const p=Number(j.close);
+ if(!Number.isFinite(p))throw new Error('قیمت زنده نامعتبر است');
+ return {price:p,datetime:j.datetime||j.timestamp||new Date().toISOString()};
+}
+async function fetchAndAnalyze(){
+ if(!getApiKeys().length)return setMsg('ابتدا حداقل یک کلید API وارد و ذخیره کن.');
+ const sym=$('symbol').value;setMsg('در حال دریافت داده‌های 4H، 1H، 15M و 5M...');
+ try{
+  const [h4,h1,m15,m5]=await Promise.all([getSeries(sym,'4h'),getSeries(sym,'1h'),getSeries(sym,'15min'),getSeries(sym,'5min')]);
+  // Exclude the newest potentially-forming candle in each timeframe to avoid intrabar repainting.
+  window.marketData={h4:h4.slice(0,-1),h1:h1.slice(0,-1),m15:m15.slice(0,-1),m5:m5.slice(0,-1)};
+  if(Object.values(window.marketData).some(a=>a.length<55))throw new Error('کندل بسته‌شده کافی نیست.');
+  candles=window.marketData.m5;
+  localStorage.setItem('pfx_last_data_'+sym,JSON.stringify(window.marketData));
+  try{
+   liveQuote=await getLiveQuote(sym);
+   $('livePriceInfo').textContent='قیمت لحظه‌ای Twelve Data: '+formatPrice(liveQuote.price,sym)+' · '+liveQuote.datetime;
+  }catch(qe){
+   liveQuote=null;
+   $('livePriceInfo').textContent='قیمت لحظه‌ای دریافت نشد؛ خط نمودار بر اساس آخرین کندل بسته‌شده نمایش داده می‌شود. '+qe.message;
+  }
+  $('barCount').textContent='4 تایم‌فریم · '+(h4.length+h1.length+m15.length+m5.length)+' ردیف';
+  $('barTime').textContent=candles.at(-1).datetime;
+  $('dataFresh').textContent='Twelve Data · آخرین کندل بسته';
+  const status=marketClockStatus(sym,window.marketData);
+  if(!status.ok){showMarketClosed(status.reason);return;}
+  analyzeMarket();
+ }catch(e){setMsg('دریافت داده ناموفق بود: '+e.message+'؛ کلید، سهمیه پلن، نماد و اینترنت را بررسی کن.')}
+}
+function trend(b){
+ const c=b.map(x=>x.close),e20=ema(c,20),e50=ema(c,50),n=c.length-1;
+ const slope=e20[n]-e20[n-4];
+ if(e20[n]>e50[n]&&slope>0)return 'BULLISH';
+ if(e20[n]<e50[n]&&slope<0)return 'BEARISH';
+ return 'NEUTRAL';
+}
+
+// Overall market direction: weighted consensus across the strategic timeframes.
+// 4H has the greatest weight; 1H confirms it; 15M contributes the short-term context.
+function overallMarketTrend(t4,t1,t15){
+ const weights={BULLISH:1,BEARISH:-1,NEUTRAL:0};
+ const score=(weights[t4]||0)*3+(weights[t1]||0)*2+(weights[t15]||0);
+ const directional=[t4,t1,t15].filter(x=>x!=='NEUTRAL');
+ let direction='MIXED',label='روند ترکیبی / بدون برتری روشن',cls='wait';
+ if(score>=3){direction='BULLISH';label='روند کلی صعودی';cls='buy'}
+ else if(score<=-3){direction='BEARISH';label='روند کلی نزولی';cls='sell'}
+ else if(directional.length===0){direction='NEUTRAL';label='بازار خنثی';cls='wait'}
+ const aligned=directional.filter(x=>x===direction).length;
+ const detail='امتیاز چندتایم‌فریمی: '+(score>0?'+':'')+score+' از ۶ · 4H: '+t4+' · 1H: '+t1+' · 15M: '+t15+
+  (direction==='MIXED'?' · تایم‌فریم‌ها هم‌جهت نیستند.':(' · '+aligned+' تایم‌فریم از '+directional.length+' تایم‌فریم جهت غالب را تأیید می‌کنند.'));
+ return {direction,label,cls,score,detail};
+}
+
+function marketClockStatus(symbol, data){
+ const now=new Date(), day=now.getUTCDay(), hour=now.getUTCHours()+now.getUTCMinutes()/60;
+ const crypto=isCryptoSymbol(symbol);
+ // Spot FX and spot metals are generally closed from Friday evening UTC to Sunday evening UTC.
+ // Use a conservative weekend block; broker-specific holiday/session calendars may differ.
+ if(!crypto && ((day===5 && hour>=21) || day===6 || (day===0 && hour<22))){
+  return {ok:false,reason:'بازار فارکس/فلزات در تعطیلات آخر هفته بسته است.'};
+ }
+ // A signal must never be generated from stale candles, even if the weekday session is open.
+ const limits={m5:20*60*1000,m15:50*60*1000,h1:130*60*1000,h4:9*60*60*1000};
+ for(const [tf,maxAge] of Object.entries(limits)){
+  const rows=data?.[tf],last=rows?.[rows.length-1];
+  if(!last?.datetime)return {ok:false,reason:'زمان آخرین کندل '+tf+' در داده موجود نیست.'};
+  const stamp=Date.parse(last.datetime.replace(' ','T')+'Z');
+  if(!Number.isFinite(stamp))return {ok:false,reason:'زمان آخرین کندل '+tf+' قابل تشخیص نیست.'};
+  const age=now.getTime()-stamp;
+  if(age < -2*60*1000)return {ok:false,reason:'زمان داده '+tf+' جلوتر از ساعت فعلی است؛ داده بررسی نشد.'};
+  if(age>maxAge)return {ok:false,reason:'داده '+tf+' قدیمی است ('+Math.round(age/60000)+' دقیقه). سیگنال تا دریافت کندل تازه متوقف شد.'};
+ }
+ return {ok:true,reason:crypto?'بازار رمزارز ۲۴ ساعته است؛ تازگی داده کنترل شد.':'بازار باز و تازگی داده‌ها تأیید شد.'};
+}
+function showMarketClosed(reason){
+ if(signalValidityTimer){clearInterval(signalValidityTimer);signalValidityTimer=null}signalExpiresAt=null;
+ if($('signalValidity')){$('signalValidity').textContent='بازار بسته';$('signalValidity').className='wait'}
+ if($('signalExpiryClock'))$('signalExpiryClock').textContent='—';
+ lastAnalysis=null;
+ $('signal').textContent='MARKET CLOSED / WAIT';
+ $('signal').className='signal wait';
+ ['entryPrice','sl','tp','slDistance','tpDistance','planRisk','planReward','planRR'].forEach(id=>{if($(id))$(id).textContent='—'});
+ if($('quality'))$('quality').textContent='غیرفعال';
+ if($('planStatus'))$('planStatus').textContent='صدور سیگنال متوقف است';
+ setMsg('⛔ '+reason+' هیچ سیگنال خرید یا فروشی صادر نمی‌شود. پس از بازشدن بازار و دریافت کندل تازه دوباره تحلیل کن.');
+}
+
+
+function detectFVG(bars,price){
+ const zones=[],start=Math.max(0,bars.length-90);
+ for(let i=start;i<bars.length-2;i++){
+  const a=bars[i],c=bars[i+2];
+  // Bullish gap: candle 3 low remains above candle 1 high.
+  if(c.low>a.high){
+   const bottom=a.high,top=c.low;
+   let mitigated=false;
+   for(let j=i+3;j<bars.length;j++){if(bars[j].low<=bottom){mitigated=true;break;}}
+   if(!mitigated)zones.push({type:'BULLISH',bottom,top,mid:(bottom+top)/2,index:i+1,formedAt:c.datetime});
+  }
+  // Bearish gap: candle 3 high remains below candle 1 low.
+  if(c.high<a.low){
+   const bottom=c.high,top=a.low;
+   let mitigated=false;
+   for(let j=i+3;j<bars.length;j++){if(bars[j].high>=top){mitigated=true;break;}}
+   if(!mitigated)zones.push({type:'BEARISH',bottom,top,mid:(bottom+top)/2,index:i+1,formedAt:c.datetime});
+  }
+ }
+ const tolerance=(atr(bars).slice(-1)[0]||Math.abs(price)*0.001)*0.35;
+ const active=zones.map(z=>({...z,distance:price<z.bottom?z.bottom-price:price>z.top?price-z.top:0}))
+  .filter(z=>z.distance<=tolerance)
+  .sort((a,b)=>a.distance-b.distance);
+ return {zones,active:active.slice(0,3),nearest:active[0]||null};
+}
+function fvgConfluence(fvg,side){
+ if(!fvg.nearest)return false;
+ return (side==='BUY'&&fvg.nearest.type==='BULLISH')||(side==='SELL'&&fvg.nearest.type==='BEARISH');
+}
+
+
+let trendoReference={};
+
+const CALIBRATION_KEY='pfx_feed_calibration_v1';
+let feedCalibration={};
+function loadFeedCalibration(){try{feedCalibration=JSON.parse(localStorage.getItem(CALIBRATION_KEY)||'{}')}catch(e){feedCalibration={}}}
+function saveFeedCalibration(){try{localStorage.setItem(CALIBRATION_KEY,JSON.stringify(feedCalibration))}catch(e){}}
+function addFeedCalibrationSample(sym,ask,bid){
+ if(!liveQuote||!Number.isFinite(liveQuote.price)||liveQuote.price<=0)return false;
+ const mid=(ask+bid)/2,delta=mid-liveQuote.price;
+ const item={time:new Date().toISOString(),twelve:liveQuote.price,ask,bid,mid,delta,spread:ask-bid};
+ if(!feedCalibration[sym])feedCalibration[sym]=[];
+ feedCalibration[sym].push(item);feedCalibration[sym]=feedCalibration[sym].slice(-50);
+ saveFeedCalibration();renderFeedCalibration(sym);return true;
+}
+function renderFeedCalibration(sym){
+ const arr=feedCalibration[sym]||[],count=$('calibrationCount'),summary=$('calibrationSummary'),history=$('calibrationHistory');
+ if(!count||!summary||!history)return;
+ count.textContent=arr.length+' نمونه ذخیره‌شده';
+ if(!arr.length){summary.textContent='هنوز نمونه‌ای برای '+sym+' ثبت نشده است.';history.innerHTML='';return;}
+ const mean=arr.reduce((s,x)=>s+x.delta,0)/arr.length,sorted=arr.map(x=>x.delta).sort((a,b)=>a-b),median=sorted[Math.floor(sorted.length/2)];
+ const unit=sym==='BTC/USD'?'دلار':sym.includes('JPY')?'پیپ':'واحد قیمت';
+ summary.textContent='اختلاف میانی Trendo منهای Twelve Data: میانگین '+mean.toFixed(priceDigits(sym))+' و میانه '+median.toFixed(priceDigits(sym))+' '+unit+'. این آمار فقط برای کالیبراسیون است و در امتیازدهی یا صدور BUY/SELL دخالت ندارد. '+(arr.length<10?'موقت است؛ برای ارزیابی پایدار حداقل ۱۰ نمونه در زمان‌های مختلف لازم است.':'نمونه اولیه کافی ثبت شده؛ پراکندگی نمونه‌ها را هم بررسی کن.');
+ history.innerHTML=arr.slice(-5).reverse().map(x=>'<div class="cal-row"><span>'+new Date(x.time).toLocaleTimeString('fa-IR')+'</span><b>'+x.delta.toFixed(priceDigits(sym))+'</b><small>Spread '+x.spread.toFixed(priceDigits(sym))+'</small></div>').join('');
+}
+
+function trendoInstrumentSpec(sym){
+ const normalized=(sym||'').toUpperCase().replace('/','');
+ if(normalized==='BTCUSD')return {digits:2,tickSize:1,tickValue:1,contractSize:1,stopLevel:10,margin:0.01};
+ return null;
+}
+function buildTrendoExecutionPlan(a,ref){
+ if(!a||!ref||!Number.isFinite(ref.ask)||!Number.isFinite(ref.bid))return null;
+ const side=a.signal;if(side!=='BUY'&&side!=='SELL')return null;
+ const entry=side==='BUY'?ref.ask:ref.bid,exitSide=side==='BUY'?'BID':'ASK';
+ const shift=entry-a.price;
+ let stop=a.stop==null?null:a.stop+shift,target=a.target==null?null:a.target+shift;
+ const spec=trendoInstrumentSpec(a.symbol);
+ if(spec){const minGap=spec.stopLevel*spec.tickSize;
+  if(side==='BUY'){if(stop!=null&&entry-stop<minGap)stop=entry-minGap;if(target!=null&&target-entry<minGap)target=entry+minGap;}
+  else{if(stop!=null&&stop-entry<minGap)stop=entry+minGap;if(target!=null&&entry-target<minGap)target=entry-minGap;}
+ }
+ const risk=stop==null?null:Math.abs(entry-stop),reward=target==null?null:Math.abs(target-entry);
+ return {entry,stop,target,risk,reward,rr:risk>0&&reward!=null?reward/risk:null,exitSide,entrySide:side==='BUY'?'ASK':'BID',spread:ref.ask-ref.bid,brokerSpec:spec||null};
+}
+function renderTrendoExecution(a,ref){
+ const plan=buildTrendoExecutionPlan(a,ref);if(!plan)return false;
+ const digs=priceDigits(a.symbol),fmt=v=>Number(v).toFixed(digs);
+ Object.assign(a,{trendoAsk:ref.ask,trendoBid:ref.bid,trendoSpread:plan.spread,trendoPriceTime:ref.time,brokerSpec:plan.brokerSpec,
+  executionEntry:plan.entry,executionStop:plan.stop,executionTarget:plan.target,executionEntrySide:plan.entrySide,executionExitSide:plan.exitSide,
+  executionRisk:plan.risk,executionReward:plan.reward,executionRR:plan.rr});
+ $('trendoEntryPrice').textContent=fmt(plan.entry);
+ $('trendoSL').textContent=plan.stop==null?'—':fmt(plan.stop);
+ $('trendoTP').textContent=plan.target==null?'—':fmt(plan.target);
+ $('trendoSLDistance').textContent=plan.risk==null?'—':fmt(plan.risk);
+ $('trendoTPDistance').textContent=plan.reward==null?'—':fmt(plan.reward);
+ $('trendoRisk').textContent=plan.risk==null?'—':fmt(plan.risk);
+ $('trendoReward').textContent=plan.reward==null?'—':fmt(plan.reward);
+ $('trendoRR').textContent=plan.rr==null?'—':'1 : '+plan.rr.toFixed(2);
+ $('trendoEntryBasis').textContent='ورود با '+plan.entrySide;
+ $('trendoSLBasis').textContent='قیمت خروج با '+plan.exitSide;
+ $('trendoTPBasis').textContent='قیمت خروج با '+plan.exitSide;
+ $('trendoPlanStatus').textContent='بر اساس مظنه ثبت‌شده · '+new Date(ref.time).toLocaleTimeString('fa-IR');
+ $('trendoSpreadInfo').textContent='اسپرد Trendo: '+fmt(plan.spread)+' · ورود '+plan.entrySide+' '+fmt(plan.entry)+' · خروج با '+plan.exitSide;
+ $('brokerPriceStatus').textContent='سطوح اجرایی Trendo در جدول جداگانه محاسبه شد؛ سیگنال و سطوح تحلیلی موتور بدون تغییر باقی ماندند.';
+ return true;
+}
+
+function normalizeOcrDigits(s){
+ return String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،]/g,'');
+}
+function extractTrendoPrices(text){
+ const lines=normalizeOcrDigits(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const findNear=(labels)=>{
+  for(let i=0;i<lines.length;i++){
+   if(labels.some(k=>new RegExp('\\b'+k+'\\b','i').test(lines[i]))){
+    const chunk=[lines[i],lines[i+1]||'',lines[i+2]||''].join(' ');
+    const nums=chunk.match(/\d{1,7}(?:\.\d{1,6})?/g)||[];
+    const valid=nums.map(Number).filter(n=>n>0);
+    if(valid.length)return valid[0];
+   }
+  }
+  return null;
+ };
+ let ask=findNear(['BUY','ASK']),bid=findNear(['SELL','BID']);
+ // Conservative fallback: only populate when exactly two plausible quote values appear.
+ if(!(ask&&bid)){
+  const nums=(normalizeOcrDigits(text).match(/\d{1,7}(?:\.\d{2,6})|\d{4,7}/g)||[]).map(Number).filter(n=>n>0);
+  const unique=[...new Set(nums)];
+  if(unique.length===2){if(!ask)ask=Math.max(...unique);if(!bid)bid=Math.min(...unique);}
+ }
+ if(ask&&bid&&ask<bid){const t=ask;ask=bid;bid=t;}
+ return {ask,bid,lines};
+}
+async function readTrendoQuoteImage(){
+ const file=$('trendoCameraImage')?.files?.[0]||$('trendoQuoteImage')?.files?.[0],status=$('trendoOcrStatus');
+ if(!file){status.textContent='ابتدا تصویر اسکرین‌شات Trendo را انتخاب کن.';return;}
+ if(!window.Tesseract){status.textContent='موتور OCR بارگذاری نشد؛ اینترنت را بررسی کن یا قیمت‌ها را دستی وارد کن.';return;}
+ status.textContent='در حال خواندن تصویر… لطفاً صفحه را باز نگه دار.';
+ try{
+  const result=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')status.textContent='در حال تشخیص اعداد: '+Math.round((m.progress||0)*100)+'٪';}});
+  const parsed=extractTrendoPrices(result.data.text||'');
+  if(parsed.ask)$('trendoAskInput').value=parsed.ask;
+  if(parsed.bid)$('trendoBidInput').value=parsed.bid;
+  if(parsed.ask&&parsed.bid){
+   status.textContent='اعداد پیشنهادی از تصویر خوانده شدند. حتماً با عکس تطبیق بده و سپس «اعمال قیمت‌های Trendo» را بزن.\\nASK: '+parsed.ask+'\\nBID: '+parsed.bid;
+  }else{
+   status.textContent='متن تصویر خوانده شد، اما تشخیص مطمئن BUY/SELL ممکن نشد. فیلدها را دستی اصلاح کن.\\nمتن OCR: '+(result.data.text||'متنی تشخیص داده نشد').slice(0,700);
+  }
+ }catch(e){status.textContent='خواندن عکس ناموفق بود؛ قیمت‌ها را دستی وارد کن. خطا: '+(e.message||e);}
+}
+function clearTrendoQuoteImage(){
+ const f=$('trendoQuoteImage'),cam=$('trendoCameraImage'),img=$('trendoQuotePreview');
+ if(f)f.value='';if(cam)cam.value='';if(img){img.removeAttribute('src');img.style.display='none';}
+ $('trendoOcrStatus').textContent='تصویر پاک شد؛ ورود دستی همچنان فعال است.';
+}
+
+function applyTrendoReference(){
+ const sym=$('symbol').value,ask=Number($('trendoAskInput').value),bid=Number($('trendoBidInput').value),status=$('brokerPriceStatus');
+ if(!Number.isFinite(ask)||!Number.isFinite(bid)||ask<=0||bid<=0||ask<bid){status.textContent='هر دو قیمت معتبر لازم‌اند؛ ASK باید مساوی یا بزرگ‌تر از BID باشد.';return;}
+ const spread=ask-bid,digs=priceDigits(sym),fmt=v=>Number(v).toFixed(digs);
+ trendoReference[sym]={ask,bid,spread,time:new Date().toISOString()};
+ try{localStorage.setItem('pfx_trendo_reference',JSON.stringify(trendoReference))}catch(e){}
+ const calibrationSaved=addFeedCalibrationSample(sym,ask,bid);
+ const a=lastAnalysis;
+ if(a&&a.symbol===sym&&a.signal!=='WAIT')renderTrendoExecution(a,trendoReference[sym]);
+ else{
+  $('trendoPlanStatus').textContent=a&&a.signal==='WAIT'?'موتور فعلاً WAIT است':'منتظر سیگنال موتور';
+  $('trendoSpreadInfo').textContent='اسپرد فعلی Trendo: '+fmt(spread)+' · BUY با ASK و SELL با BID محاسبه می‌شود.';
+  status.textContent='مظنه Trendo ذخیره شد؛ '+(calibrationSaved?'اختلاف با آخرین قیمت Twelve Data نیز ذخیره شد.':'قیمت زنده Twelve Data در دسترس نبود؛ فقط مظنه Trendo ذخیره شد.')+' با صدور BUY/SELL، SL و TP جداگانه محاسبه می‌شوند.';
+ }
+}
+function restoreTrendoReferences(){
+ try{trendoReference=JSON.parse(localStorage.getItem('pfx_trendo_reference')||'{}')}catch(e){trendoReference={}}
+ const sym=$('symbol')?.value,ref=trendoReference[sym];
+ if(ref&&$('trendoAskInput')){
+  $('trendoAskInput').value=ref.ask??ref.price??'';
+  $('trendoBidInput').value=ref.bid??ref.price??'';
+  if($('trendoSpreadInfo'))$('trendoSpreadInfo').textContent=ref.spread!=null?'آخرین اسپرد ثبت‌شده: '+ref.spread:'برای محاسبه اسپرد، ASK و BID جدید وارد کن.';
+  if($('brokerPriceStatus'))$('brokerPriceStatus').textContent='آخرین مظنه ذخیره‌شده است؛ پیش از تحلیل یا سفارش، قیمت تازه وارد کن.';
+ }
+}
+
+function parseTwelveDateTime(value){
+ if(!value)return NaN;
+ const s=String(value).trim();
+ const iso=/[zZ]|[+-]\\d{2}:?\\d{2}$/.test(s)?s:s.replace(' ','T')+'Z';
+ return Date.parse(iso);
+}
+function setSignalValidity(barTime,signal){
+ if(signalValidityTimer){clearInterval(signalValidityTimer);signalValidityTimer=null}
+ signalExpiresAt=null;
+ if(signal==='WAIT'||!barTime){
+  if($('signalValidity')){$('signalValidity').textContent=signal==='WAIT'?'سیگنال فعال نیست':'منتظر تحلیل';$('signalValidity').className='wait'}
+  if($('signalExpiryClock'))$('signalExpiryClock').textContent='—';
+  if($('signalValidityNote'))$('signalValidityNote').textContent='با صدور BUY/SELL، اعتبار سیگنال بر اساس کندل بسته‌شده 5M محاسبه می‌شود.';
+  return;
+ }
+ const barMs=parseTwelveDateTime(barTime);
+ // Signal is based on the last completed M5 candle; expire when the next M5 candle closes.
+ signalExpiresAt=Number.isFinite(barMs)?barMs+10*60*1000:Date.now()+5*60*1000;
+ updateSignalValidity();
+ signalValidityTimer=setInterval(updateSignalValidity,1000);
+}
+function updateSignalValidity(){
+ if(!signalExpiresAt)return;
+ const left=signalExpiresAt-Date.now();
+ if(left<=0){
+  if($('signalValidity')){$('signalValidity').textContent='منقضی · تحلیل مجدد';$('signalValidity').className='wait'}
+  if($('signalExpiryClock'))$('signalExpiryClock').textContent='پایان اعتبار';
+  if($('signalValidityNote'))$('signalValidityNote').textContent='جهت آخرین سیگنال حفظ شده اما اعتبار آن تمام شده است؛ برای ورود، داده تازه دریافت و تحلیل جدید اجرا کن.';
+  if($('planStatus'))$('planStatus').textContent='سیگنال منقضی شده · تحلیل مجدد لازم است';
+  if($('trendoPlanStatus')&&lastAnalysis&&lastAnalysis.signal!=='WAIT')$('trendoPlanStatus').textContent='سیگنال منقضی شده؛ سطوح فقط جهت اطلاع هستند.';
+  // Keep the last generated direction visible after expiry; expiry must not erase BUY/SELL.
+  const expiredDirection=lastAnalysis&&['BUY','SELL'].includes(lastAnalysis.signal)?lastAnalysis.signal:null;
+  if($('signal')){
+   $('signal').textContent=expiredDirection?(expiredDirection==='BUY'?'خرید · منقضی':'فروش · منقضی'):'سیگنال منقضی';
+   $('signal').className='signal wait';
+  }
+  if($('engineCompareSignal')){
+   $('engineCompareSignal').textContent=expiredDirection?(expiredDirection==='BUY'?'خرید · منقضی':'فروش · منقضی'):'منقضی';
+   $('engineCompareSignal').className='compare-signal wait';
+  }
+  if($('engineCompareMeta')&&expiredDirection){
+   $('engineCompareMeta').textContent=(lastAnalysis.symbol||'')+' · سیگنال قبلی؛ برای ورود تحلیل تازه بگیر';
+  }
+  clearInterval(signalValidityTimer);signalValidityTimer=null;return;
+ }
+ const mins=Math.floor(left/60000),secs=Math.floor((left%60000)/1000);
+ if($('signalValidity')){$('signalValidity').textContent='معتبر · '+mins+':'+String(secs).padStart(2,'0');$('signalValidity').className='buy'}
+ if($('signalExpiryClock'))$('signalExpiryClock').textContent=new Date(signalExpiresAt).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ if($('signalValidityNote'))$('signalValidityNote').textContent='تا بسته‌شدن کندل 5M بعدی معتبر است؛ پس از پایان شمارش، برای سیگنال تازه دوباره تحلیل بگیر.';
+}
+function analyzeMarket(){
+ const d=window.marketData;if(!d)return setMsg('ابتدا داده چهار تایم‌فریم را دریافت کن.');
+ const marketState=marketClockStatus($('symbol').value,d);
+ if(!marketState.ok){const ec=$('engineCompareSignal'),em=$('engineCompareMeta');if(ec){ec.textContent='بازار بسته';ec.className='compare-signal wait'}if(em)em.textContent=$('symbol').value+' · سیگنال جدید صادر نمی‌شود';showMarketClosed(marketState.reason);return;}
+ const t4=trend(d.h4),t1=trend(d.h1),t15=trend(d.m15);
+ const overall=overallMarketTrend(t4,t1,t15);
+ const c15=d.m15.map(x=>x.close),e15=ema(c15,20),a15=atr(d.m15),r15=rsi(c15),n15=c15.length-1;
+ const dist15=Math.abs(c15[n15]-e15[n15])/(a15[n15]||1e-9),tol=settings().pullbackTol;
+ const pullBull=c15[n15]>=e15[n15]&&dist15<=tol&&r15[n15]>42;
+ const pullBear=c15[n15]<=e15[n15]&&dist15<=tol&&r15[n15]<58;
+ const b=d.m5,c=b.map(x=>x.close),e20=ema(c,20),e50=ema(c,50),rv=rsi(c),av=atr(b),dm=dmi(b),n=c.length-1,last=b[n],prev=b[n-1];
+ const m12=ema(c,12),m26=ema(c,26),ml=m12.map((v,i)=>v-m26[i]),ms=ema(ml,9),hist=ml.map((v,i)=>v-ms[i]);
+ const upBreak=last.close>prev.high,downBreak=last.close<prev.low;
+ const buyParts=[
+  ['4H trend',t4==='BULLISH',2],['1H trend',t1==='BULLISH',2],
+  ['15M pullback',pullBull,1],['5M above EMA20',last.close>e20[n],1],
+  ['5M RSI momentum',rv[n]>50,1],['MACD momentum',hist[n]>0,1],
+  ['DI direction',dm.pdi[n]>dm.mdi[n],1],['bullish candle',last.close>last.open,1],
+  ['micro breakout',upBreak,1]
+ ];
+ const sellParts=[
+  ['4H trend',t4==='BEARISH',2],['1H trend',t1==='BEARISH',2],
+  ['15M pullback',pullBear,1],['5M below EMA20',last.close<e20[n],1],
+  ['5M RSI momentum',rv[n]<50,1],['MACD momentum',hist[n]<0,1],
+  ['DI direction',dm.mdi[n]>dm.pdi[n],1],['bearish candle',last.close<last.open,1],
+  ['micro breakdown',downBreak,1]
+ ];
+ const fvgData=detectFVG(b,last.close);
+ const fvgBuy=fvgConfluence(fvgData,'BUY'),fvgSell=fvgConfluence(fvgData,'SELL');
+ buyParts.push(['Bullish unfilled FVG confluence',fvgBuy,1]);
+ sellParts.push(['Bearish unfilled FVG confluence',fvgSell,1]);
+
+ // Soft price-action confluence: use only recent, completed M5 events.
+ // A breakout or retest adds modest weight; a false breakout reduces confidence
+ // in chasing that direction but does not force an automatic reverse trade.
+ const paRecent=detectPriceActionEvents(b).filter(e=>e.index>=n-2);
+ const paBreakBuy=paRecent.some(e=>e.side==='BUY'&&(e.type==='BO'||e.type==='PB'));
+ const paBreakSell=paRecent.some(e=>e.side==='SELL'&&(e.type==='BO'||e.type==='PB'));
+ const paFalseBuy=paRecent.some(e=>e.type==='FF'&&e.side==='BUY');
+ const paFalseSell=paRecent.some(e=>e.type==='FF'&&e.side==='SELL');
+ buyParts.push(['Recent bullish breakout / retest',paBreakBuy,1.25]);
+ sellParts.push(['Recent bearish breakout / retest',paBreakSell,1.25]);
+ const rawBuy=buyParts.reduce((sum,x)=>sum+(x[1]?x[2]:0),0);
+ const rawSell=sellParts.reduce((sum,x)=>sum+(x[1]?x[2]:0),0);
+ const bs=Math.max(0,rawBuy-(paFalseSell?1.25:0));
+ const ss=Math.max(0,rawSell-(paFalseBuy?1.25:0));
+ const threshold=settings().threshold;
+ let signal='WAIT',quality='—';
+ if(bs>=threshold&&bs-ss>=1){signal='BUY';quality=bs>=7?'STRONG':bs>=5?'MODERATE':'EARLY'}
+ else if(ss>=threshold&&ss-bs>=1){signal='SELL';quality=ss>=7?'STRONG':ss>=5?'MODERATE':'EARLY'}
+ // If trend is strongly opposite, reduce confidence rather than hard-blocking all signals.
+ const entry=last.close,look=b.slice(-6),swingLow=Math.min(...look.map(x=>x.low)),swingHigh=Math.max(...look.map(x=>x.high));
+ const atrStop=av[n]*settings().atrMult;
+ const riskDist=signal==='BUY'?Math.max(atrStop,entry-swingLow):signal==='SELL'?Math.max(atrStop,swingHigh-entry):null;
+ const sl=signal==='BUY'?entry-riskDist:signal==='SELL'?entry+riskDist:null;
+ const tp=signal==='BUY'?entry+riskDist*settings().targetR:signal==='SELL'?entry-riskDist*settings().targetR:null;
+ const s=settings(),commission=s.lot*s.commission,spreadCost=s.pipValue>0?s.spread*s.pipValue*s.lot:NaN;
+ const grossTarget=s.pipValue>0?(Math.abs(tp-entry)/(pipSize($('symbol').value))*s.pipValue*s.lot):NaN;
+ const netTarget=Number.isFinite(grossTarget)?grossTarget-commission-(Number.isFinite(spreadCost)?spreadCost:0):NaN;
+ lastAnalysis={time:new Date().toISOString(),symbol:$('symbol').value,profile:'AGGRESSIVE',signal,quality,price:entry,scoreBuy:bs,scoreSell:ss,trend4h:t4,trend1h:t1,trend15m:t15,overallTrend:overall.direction,overallTrendScore:overall.score,pullback15:pullBull?'BULLISH':pullBear?'BEARISH':'NONE',fvgStatus:fvgData.nearest?fvgData.nearest.type:'NONE',fvgConfirmBuy:fvgBuy,fvgConfirmSell:fvgSell,fvgZone:fvgData.nearest?{bottom:fvgData.nearest.bottom,top:fvgData.nearest.top}:null,priceActionEvents:paRecent.map(e=>({type:e.type,side:e.side,level:e.level,index:e.index})),falseBreakoutAgainstBuy:paFalseSell,falseBreakoutAgainstSell:paFalseBuy,tradingViewConfirmation:'INDEPENDENT_WIDGET_NOT_READ_BY_ENGINE',rsi5:rv[n],rsi15:r15[n15],adx:dm.adx[n],stop:sl,target:tp,commission,netTarget:Number.isFinite(netTarget)?netTarget:null,barTime:last.datetime};
+ $('signal').textContent=signal;$('signal').className='signal '+(signal==='BUY'?'buy':signal==='SELL'?'sell':'wait');
+ setSignalValidity(last.datetime,signal);
+ const ec=$('engineCompareSignal'),em=$('engineCompareMeta');
+ if(ec){ec.textContent=signal==='BUY'?'خرید':signal==='SELL'?'فروش':'انتظار';ec.className='compare-signal '+(signal==='BUY'?'buy':signal==='SELL'?'sell':'wait')}
+ if(em)em.textContent=$('symbol').value+' · امتیاز '+bs+' / '+ss+' · '+quality;
+ $('lastPrice').textContent=entry.toFixed(priceDigits($('symbol').value));$('scores').textContent=bs+' / '+ss;$('quality').textContent=quality;
+ $('trend4h').textContent=t4;$('trend1h').textContent=t1;$('pullback15').textContent=pullBull?'صعودی':pullBear?'نزولی':'خنثی/نامشخص';
+ const overallEl=$('overallTrend'),overallDetail=$('overallTrendDetail');
+ if(overallEl){overallEl.textContent=overall.label;overallEl.className='signal '+overall.cls}
+ if(overallDetail)overallDetail.textContent=overall.detail;
+ $('trigger5').textContent=upBreak?'شکست صعودی':downBreak?'شکست نزولی':'بدون شکست';
+ $('rsi').textContent=rv[n].toFixed(1)+' / '+r15[n15].toFixed(1);$('adx').textContent=dm.adx[n].toFixed(1);
+ $('fvgStatus').textContent=fvgData.nearest?(fvgData.nearest.type==='BULLISH'?'صعودی':'نزولی'):'بدون ناحیه نزدیک';
+ $('fvgConfirm').textContent=fvgBuy?'تأیید خرید':fvgSell?'تأیید فروش':'بدون تأیید';
+ const digs=priceDigits($('symbol').value),fmt=v=>Number(v).toFixed(digs);
+ $('entryPrice').textContent=signal==='WAIT'?'—':fmt(entry);
+ $('sl').textContent=sl==null?'—':fmt(sl);$('tp').textContent=tp==null?'—':fmt(tp);
+ const riskGap=sl==null?null:Math.abs(entry-sl),rewardGap=tp==null?null:Math.abs(tp-entry);
+ $('slDistance').textContent=riskGap==null?'—':fmt(riskGap);
+ $('tpDistance').textContent=rewardGap==null?'—':fmt(rewardGap);
+ $('planRisk').textContent=riskGap==null?'—':fmt(riskGap);
+ $('planReward').textContent=rewardGap==null?'—':fmt(rewardGap);
+ $('planRR').textContent=(riskGap>0&&rewardGap!=null)?'1 : '+(rewardGap/riskGap).toFixed(2):'—';
+ $('planStatus').textContent=signal==='WAIT'?'سیگنال فعال نیست':(signal+' · فقط طرح تحلیلی');
+ $('riskCash').textContent='$'+(s.capital*s.risk/100).toFixed(2);updateCosts();
+ $('msg').textContent=signal==='WAIT'?'فعلاً برتری امتیازی کافی وجود ندارد. '+(paFalseBuy||paFalseSell?'شکست جعلی اخیر باعث کاهش امتیاز جهت مربوط شده است. ':'')+(fvgData.nearest?'FVG نزدیک: '+(fvgData.nearest.type==='BULLISH'?'صعودی':'نزولی')+'. ':'')+'':'سیگنال '+signal+' شناسایی شد؛ '+(fvgConfluence(fvgData,signal)?'FVG هم‌جهت تأییدکننده است. ':'')+(paBreakBuy&&signal==='BUY'||paBreakSell&&signal==='SELL'?'شکست/پولبک اخیر هم‌جهت است. ':'')+(paFalseBuy&&signal==='BUY'||paFalseSell&&signal==='SELL'?'هشدار شکست جعلی در جهت سیگنال وجود دارد؛ احتیاط بیشتر لازم است. ':'')+'قبل از اجرا اسپرد واقعی، قیمت بروکر و بسته‌شدن کندل را کنترل کن.';
+
+ const regime=(dm.adx[n]<15?'RANGE / کم‌روند':(dm.adx[n]>=25?'TREND / رونددار':'MIXED / ترکیبی'));
+ lastAnalysis.regime=regime;
+ lastAnalysis.result='PENDING';
+ const savedTrendoQuote=trendoReference[lastAnalysis.symbol];
+ const quoteAgeMs=savedTrendoQuote?.time?Date.now()-new Date(savedTrendoQuote.time).getTime():Infinity;
+ if(savedTrendoQuote&&quoteAgeMs>=0&&quoteAgeMs<=180000&&lastAnalysis.signal!=='WAIT'){
+  renderTrendoExecution(lastAnalysis,savedTrendoQuote);
+ }else if(lastAnalysis.signal==='WAIT'){
+  $('trendoPlanStatus').textContent='سیگنال فعلی WAIT است؛ برنامه اجرایی پس از BUY/SELL نمایش داده می‌شود.';
+ }else if(lastAnalysis.signal!=='WAIT'&&$('brokerPriceStatus')){
+  $('brokerPriceStatus').textContent='برای محاسبه قیمت اجرایی تازه، ASK/BID جدید Trendo وارد کن؛ مظنه قدیمی خودکار استفاده نشد.';
+ }
+ const a=JSON.parse(localStorage.getItem('pfx_signal_log')||'[]');
+ const duplicate=a.some(x=>x.symbol===lastAnalysis.symbol&&x.signal===lastAnalysis.signal&&x.barTime===lastAnalysis.barTime);
+ if(!duplicate && signal!=='WAIT'){
+   a.unshift(lastAnalysis);
+   localStorage.setItem('pfx_signal_log',JSON.stringify(a.slice(0,1000)));
+ } else if(duplicate){
+   let ndup=Number(localStorage.getItem('pfx_signal_dupes')||0)+1;
+   localStorage.setItem('pfx_signal_dupes',String(ndup));
+ }
+ $('regimeNotice').textContent='وضعیت بازار: '+regime+' · ADX 5M: '+dm.adx[n].toFixed(1)+' · '+(dm.adx[n]<15?'هشدار: بازار کم‌روند است؛ احتمال سیگنال‌های ضعیف‌تر بیشتر است.':'شرایط روندی/ترکیبی؛ همچنان هزینه و خبر را بررسی کن.');
+ renderSignalStats();
+ drawChart();
+}
+
+
+const NEWS_URL='https://showmytrades.com/api/public/calendar/v1';
+function currenciesForSymbol(sym){
+ const supported=['USD','EUR','GBP','JPY','AUD','NZD','CAD','CHF','CNY'];
+ const raw=(sym||'EUR/USD').toUpperCase().replace(/[^A-Z]/g,'');
+ // Crypto symbols (BTC, ETH, etc.) use USD macro events; crypto tickers are not calendar currencies.
+ if(/^(BTC|ETH|SOL|XRP|ADA|DOGE|BNB|LTC|DOT|AVAX|LINK|TRX)/.test(raw))return 'USD';
+ const found=supported.filter(c=>raw.includes(c));
+ return found.length?found.join(','):'USD';
+}
+function localNewsTime(iso){return new Date(iso).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'});}
+function newsImpactFa(v){return v==='high'?'زیاد':v==='medium'?'متوسط':v==='holiday'?'تعطیلی':'کم'}
+function getEconomicNews(){try{return JSON.parse(localStorage.getItem('pfx_economic_news')||'[]')}catch(e){return []}}
+async function refreshEconomicNews(){
+ const sym=$('symbol')?.value||'EUR/USD',curr=currenciesForSymbol(sym);
+ $('newsStatus').textContent='در حال دریافت…';
+ try{
+  const res=await fetch(NEWS_URL+'?currency='+encodeURIComponent(curr)+'&impact=high,medium&days=7&format=json',{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  if(!Array.isArray(data.events))throw new Error('ساختار پاسخ تقویم معتبر نیست');
+  const events=data.events.map(e=>({...e,localTime:localNewsTime(e.time)})).sort((a,b)=>a.ts-b.ts);
+  localStorage.setItem('pfx_economic_news',JSON.stringify(events));
+  localStorage.setItem('pfx_economic_news_updated',String(Date.now()));
+  renderEconomicNews();checkEconomicNewsAlerts();
+  $('newsStatus').textContent='به‌روز · '+new Date().toLocaleTimeString('fa-IR');
+ }catch(err){
+  $('newsStatus').textContent='خطا در دریافت';
+  $('newsWarning').textContent='تقویم زنده دریافت نشد: '+err.message+'. ممکن است مرورگر فایل محلی، اتصال یا سرویس‌دهنده درخواست را مسدود کرده باشد. تا رفع خطا، هشدار خبری فعال نیست؛ تقویم اصلی را دستی باز کن.';
+  renderEconomicNews();
+ }
+}
+function renderEconomicNews(){
+ const a=getEconomicNews(),now=Date.now()/1000,active=a.filter(e=>e.impact==='high'&&now>=e.ts-1800&&now<=e.ts+1800);
+ const upcoming=a.filter(e=>e.ts>=now).slice(0,10);
+ $('newsUpcoming').textContent=upcoming.filter(e=>e.impact==='high').length+' خبر پراثر';
+ $('newsRiskState').textContent=active.length?'⛔ پنجره خبر فعال':'عادی';
+ $('newsRiskState').style.color=active.length?'var(--red)':'var(--green)';
+ $('economicNewsRows').innerHTML=a.slice(0,30).map(e=>{
+  const status=now>=e.ts-1800&&now<=e.ts+1800?(e.impact==='high'?'پنجره توقف':'نزدیک خبر'):e.ts<now?'منتشر شده':'پیش‌رو';
+  return `<tr><td>${localNewsTime(e.time)}</td><td>${e.currency}</td><td style="color:${e.impact==='high'?'var(--red)':'var(--gold)'}">${newsImpactFa(e.impact)}</td><td>${e.title}</td><td>${status}</td></tr>`;
+ }).join('')||'<tr><td colspan="5">رویدادی برای این ارزها در بازه انتخاب‌شده پیدا نشد.</td></tr>';
+}
+async function enableNewsNotifications(){
+ const status=$('newsWarning');
+ try{
+  if(!('Notification' in window)){
+   status.textContent='این محیط اعلان سیستمی را پشتیبانی نمی‌کند. هشدار داخل خود نرم‌افزار فعال می‌ماند؛ برای اعلان گوشی باید نسخه روی یک آدرس HTTPS اجرا شود.';
+   return;
+  }
+  if(!window.isSecureContext && location.protocol!=='file:'){
+   status.textContent='مرورگر برای اعلان به اتصال امن HTTPS نیاز دارد. فایل را از یک میزبان امن باز کن.';
+   return;
+  }
+  let permission=Notification.permission;
+  if(permission==='default'){
+   status.textContent='درخواست مجوز اعلان ارسال شد؛ اگر پنجره‌ای ظاهر شد، Allow را انتخاب کن.';
+   permission=await Notification.requestPermission();
+  }
+  if(permission==='granted'){
+   try{
+    const n=new Notification('ALI FOREX · اعلان آزمایشی',{body:'اعلان گوشی فعال است. برای دریافت هشدارها صفحه نرم‌افزار را باز نگه دار.'});
+    status.textContent='اعلان آزمایشی ارسال شد. اگر آن را ندیدی، مجوز اعلان Chrome و تنظیمات اعلان گوشی را بررسی کن. صفحه باید باز بماند.';
+   }catch(err){
+    status.textContent='مجوز داده شده، اما مرورگر اعلان را نساخت: '+err.message+'. هشدار داخل صفحه همچنان فعال است.';
+   }
+  }else if(permission==='denied'){
+   status.textContent='اعلان توسط مرورگر مسدود شده است. در Chrome روی آیکون تنظیمات کنار آدرس سایت بزن، Site settings ← Notifications ← Allow را فعال کن. اگر فایل را مستقیم از Downloads باز کرده‌ای، برای اعلان پایدار باید آن را روی HTTPS میزبانی کنی.';
+  }else{
+   status.textContent='مجوز اعلان صادر نشد. هشدار داخل صفحه نمایش داده می‌شود؛ برای اعلان گوشی مجوز Chrome را فعال کن.';
+  }
+ }catch(err){
+  status.textContent='فعال‌سازی اعلان ناموفق بود: '+(err?.message||err)+'. نسخه فایل محلی ممکن است اعلان سیستمی را محدود کند؛ برای اعلان واقعی از HTTPS استفاده کن.';
+ }
+}
+function checkEconomicNewsAlerts(){
+ const now=Date.now()/1000,a=getEconomicNews(),active=a.filter(e=>e.impact==='high'&&now>=e.ts-1800&&now<=e.ts+1800);
+ const key='pfx_news_alerted_ids',seen=new Set(JSON.parse(localStorage.getItem(key)||'[]'));
+ active.forEach(e=>{
+  if(!seen.has(e.id)){
+   const msg='خبر اقتصادی پراثر '+e.currency+': '+e.title+' · '+localNewsTime(e.time);
+   $('newsWarning').textContent='⛔ هشدار خبر پراثر: '+msg+'؛ تا عبور از پنجره خبر، از ورود جدید خودداری کن.';
+   $('newsWarning').style.color='var(--red)';
+   if('Notification' in window&&Notification.permission==='granted'){try{new Notification('ALI FOREX · هشدار خبر اقتصادی',{body:msg})}catch(e){}}
+   seen.add(e.id);
+  }
+ });
+ localStorage.setItem(key,JSON.stringify([...seen].slice(-200)));
+ renderEconomicNews();
+}
+
+function getSignalLog(){try{return JSON.parse(localStorage.getItem('pfx_signal_log')||'[]')}catch(e){return []}}
+function renderSignalStats(){
+ const a=getSignalLog(),resolved=a.filter(x=>x.result==='WIN'||x.result==='LOSS'),wins=resolved.filter(x=>x.result==='WIN').length;
+ if($('sigCount'))$('sigCount').textContent=a.length;
+ if($('sigResolved'))$('sigResolved').textContent=resolved.length;
+ if($('sigWinRate'))$('sigWinRate').textContent=resolved.length?(wins/resolved.length*100).toFixed(1)+'%':'—';
+ if($('sigDupes'))$('sigDupes').textContent=localStorage.getItem('pfx_signal_dupes')||'0';
+ if($('signalLogRows'))$('signalLogRows').innerHTML=a.slice(0,20).map(x=>`<tr><td>${new Date(x.time).toLocaleString('fa-IR')}</td><td>${x.symbol}</td><td>${x.signal}</td><td>${x.scoreBuy}/${x.scoreSell}</td><td>${x.regime||'—'}</td><td>${x.result==='WIN'?'سود':x.result==='LOSS'?'ضرر':'باز/نامشخص'}</td></tr>`).join('')||'<tr><td colspan="6">هنوز سیگنالی ثبت نشده است.</td></tr>';
+ renderEnginePerformanceCompare();
+}
+
+function normalizeCompareSymbol(s){return String(s||'').toUpperCase().replace(/[^A-Z]/g,'');}
+function renderEnginePerformanceCompare(){
+ const signals=getSignalLog(),journal=journalEntries();
+ const resolved=signals.filter(x=>x.result==='WIN'||x.result==='LOSS');
+ const wins=resolved.filter(x=>x.result==='WIN').length,losses=resolved.length-wins;
+ const trades=journal.filter(x=>!['balance_adjustment','detail_reference','daily_component'].includes(x.source)&&x.kind!=='daily-summary'&&x.symbol);
+ const used=new Set(),matches=[];
+ const norm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ for(const t of trades){
+  const ts=new Date(t.ts||t.date||0).getTime();if(!Number.isFinite(ts)||!ts)continue;
+  const candidates=signals.map((s,i)=>({s,i,delta:Math.abs(new Date(s.time||0).getTime()-ts)}))
+   .filter(x=>!used.has(x.i)&&norm(x.s.symbol)===norm(t.symbol)&&x.delta<=30*60*1000)
+   .sort((x,y)=>x.delta-y.delta);
+  if(!candidates.length)continue;
+  const best=candidates[0],side=String(t.side||'').toUpperCase();
+  if(side&&/BUY|SELL/.test(side)&&!side.includes(best.s.signal))continue;
+  used.add(best.i);matches.push({signal:best.s,trade:t});
+ }
+ const put=(id,v)=>{if($(id))$(id).textContent=v};
+ put('cmpSignals',signals.length);put('cmpWinLoss',wins+' / '+losses);
+ put('cmpWinRate',resolved.length?(wins/resolved.length*100).toFixed(1)+'%':'—');
+ put('cmpMatched',matches.length);put('cmpBadge',matches.length+' تطبیق احتمالی');
+ const groups=new Map();
+ for(const s of signals){const k=norm(s.symbol);if(!groups.has(k))groups.set(k,{symbol:s.symbol,signals:0,matched:0,net:0,resolved:[],wins:0});
+  const g=groups.get(k);g.signals++;if(s.result==='WIN'||s.result==='LOSS'){g.resolved.push(s.result);if(s.result==='WIN')g.wins++;}}
+ for(const x of matches){const g=groups.get(norm(x.signal.symbol));if(g){g.matched++;g.net+=Number(x.trade.net||0);}}
+ const rows=[...groups.values()].sort((x,y)=>y.signals-x.signals);
+ if($('cmpSymbolRows'))$('cmpSymbolRows').innerHTML=rows.map(g=>`<tr><td>${g.symbol}</td><td>${g.signals}</td><td>${g.matched}</td><td>${g.net<0?'−$':'$'}${Math.abs(g.net).toFixed(2)}</td><td>${g.resolved.length?(g.wins/g.resolved.length*100).toFixed(0)+'%':'—'}</td></tr>`).join('')||'<tr><td colspan="5">هنوز داده‌ای ثبت نشده است.</td></tr>';
+ if($('cmpExplanation'))$('cmpExplanation').textContent='تطبیق خودکار احتمالی بر اساس نماد یکسان و فاصله حداکثر ۳۰ دقیقه انجام می‌شود؛ در صورت وجود جهت در ژورنال، جهت معامله هم باید با BUY/SELL سیگنال سازگار باشد. هر سیگنال فقط یک‌بار استفاده می‌شود. خلاصه‌های روزانه و تعدیل مانده تطبیق داده نمی‌شوند. نرخ برد فقط از WIN/LOSS تأییدشده محاسبه می‌شود؛ سود ژورنال به‌تنهایی برد سیگنال را اثبات نمی‌کند.';
+}
+function markLatestSignal(result){
+ const a=getSignalLog(),i=a.findIndex(x=>x.result==='PENDING');
+ if(i<0){alert('سیگنال ثبت‌شده در انتظار نتیجه وجود ندارد.');return}
+ a[i].result=result;a[i].resolvedAt=new Date().toISOString();
+ localStorage.setItem('pfx_signal_log',JSON.stringify(a));renderSignalStats();
+ alert('نتیجه سیگنال ثبت شد. برای ارزیابی درست، نتیجه را فقط بعد از بسته‌شدن معامله وارد کن.');
+}
+function exportSignalLog(){
+ const a=getSignalLog(),rows=[['time','symbol','signal','quality','price','stop','target','scoreBuy','scoreSell','fvgStatus','fvgConfirmBuy','fvgConfirmSell','priceActionEvents','falseBreakoutAgainstBuy','falseBreakoutAgainstSell','regime','result','barTime'].join(','),...a.map(x=>[x.time,x.symbol,x.signal,x.quality,x.price,x.stop,x.target,x.scoreBuy,x.scoreSell,x.fvgStatus,x.fvgConfirmBuy,x.fvgConfirmSell,JSON.stringify(x.priceActionEvents||[]),x.falseBreakoutAgainstBuy,x.falseBreakoutAgainstSell,x.regime,x.result,x.barTime].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','))];
+ downloadFile('PRIVATE_FX_SIGNAL_LOG.csv',rows.join('\n'),'text/csv;charset=utf-8');
+}
+
+function isCryptoSymbol(sym){return /^(BTC|ETH|BNB|SOL|XRP|ADA|DOGE|LTC|AVAX|LINK|TRX|DOT|BCH)\//.test((sym||'').toUpperCase())}
+function pipSize(sym){
+ if(isCryptoSymbol(sym)){const base=sym.split('/')[0];return ['BTC','ETH','BNB'].includes(base)?0.01:['SOL','AVAX','LINK','LTC','BCH'].includes(base)?0.001:0.0001}
+ return sym.includes('JPY')?0.01:(sym==='XAU/USD'?0.1:.0001)
+}
+function priceDigits(sym){
+ if(isCryptoSymbol(sym)){const base=sym.split('/')[0];return ['BTC','ETH','BNB'].includes(base)?2:['SOL','AVAX','LINK','LTC','BCH'].includes(base)?3:5}
+ return sym.includes('JPY')?3:(sym==='XAU/USD'||sym==='XAG/USD'?2:5)
+}
+function updateCosts(){
+ const s=settings();$('riskCash').textContent='$'+(s.capital*s.risk/100).toFixed(2);
+ $('commissionCost').textContent='$'+(s.lot*s.commission).toFixed(2);
+ $('spreadCost').textContent=s.pipValue>0?'$'+(s.spread*s.pipValue*s.lot).toFixed(3):'ارزش پیپ لازم';
+ if(lastAnalysis&&lastAnalysis.target!=null&&s.pipValue>0){
+  let gross=Math.abs(lastAnalysis.target-lastAnalysis.price)/pipSize($('symbol').value)*s.pipValue*s.lot;
+  $('netTarget').textContent='$'+(gross-s.lot*s.commission-s.spread*s.pipValue*s.lot).toFixed(2);
+ }else $('netTarget').textContent='ارزش پیپ لازم';
+}
+function findPriceActionLevels(b,price){
+ const a=b.slice(-120),tr=atr(a),vol=tr[tr.length-1]||Math.abs(price)*0.001;
+ const tol=Math.max(vol*0.28,Math.abs(price)*0.00015);
+ const raw=[];
+ for(let i=3;i<a.length-3;i++){
+  const x=a[i];
+  if(x.high>=Math.max(...a.slice(i-3,i).map(v=>v.high))&&x.high>Math.max(...a.slice(i+1,i+4).map(v=>v.high)))raw.push({price:x.high,type:'R',time:x.datetime});
+  if(x.low<=Math.min(...a.slice(i-3,i).map(v=>v.low))&&x.low<Math.min(...a.slice(i+1,i+4).map(v=>v.low)))raw.push({price:x.low,type:'S',time:x.datetime});
+ }
+ const clusters=[];
+ raw.forEach(p=>{
+  let c=clusters.find(z=>z.type===p.type&&Math.abs(z.price-p.price)<=tol);
+  if(c){c.price=(c.price*c.count+p.price)/(c.count+1);c.count++}
+  else clusters.push({price:p.price,type:p.type,count:1,time:p.time});
+ });
+ const supports=clusters.filter(x=>x.type==='S'&&x.price<price).sort((a,b)=>b.price-a.price).slice(0,3);
+ const resistances=clusters.filter(x=>x.type==='R'&&x.price>price).sort((a,b)=>a.price-b.price).slice(0,3);
+ return {supports,resistances};
+}
+function formatPrice(v,sym){
+ if(!Number.isFinite(v))return '—';
+ return v.toLocaleString('en-US',{minimumFractionDigits:priceDigits(sym),maximumFractionDigits:priceDigits(sym)});
+}
+
+function detectPriceActionEvents(bars){
+ const events=[],n=bars.length,lookback=20,tolAtr=0.22;
+ const atrVals=atr(bars);
+ const from=Math.max(lookback+1,n-45);
+ for(let i=from;i<n;i++){
+  const prior=bars.slice(i-lookback,i),bar=bars[i],prev=bars[i-1];
+  const resistance=Math.max(...prior.map(x=>x.high));
+  const support=Math.min(...prior.map(x=>x.low));
+  const tol=Math.max((atrVals[i]||0)*tolAtr,Math.abs(bar.close)*0.00012);
+  // False breakout: wick crosses a recent range boundary but candle closes back inside.
+  if(bar.high>resistance+tol&&bar.close<resistance){
+   events.push({type:'FF',side:'SELL',index:i,price:bar.high,level:resistance});
+   continue;
+  }
+  if(bar.low<support-tol&&bar.close>support){
+   events.push({type:'FF',side:'BUY',index:i,price:bar.low,level:support});
+   continue;
+  }
+  // Confirmed close outside the previous 20-candle range.
+  const bullBreak=bar.close>resistance+tol&&prev.close<=resistance;
+  const bearBreak=bar.close<support-tol&&prev.close>=support;
+  if(bullBreak||bearBreak){
+   const side=bullBreak?'BUY':'SELL',level=bullBreak?resistance:support;
+   events.push({type:'BO',side,index:i,price:bar.close,level});
+   // Pullback: within the next six completed candles, retest the broken level
+   // and close back on the breakout side.
+   for(let j=i+1;j<Math.min(n,i+7);j++){
+    const r=bars[j],rtol=Math.max((atrVals[j]||0)*0.25,Math.abs(level)*0.00012);
+    const retest=side==='BUY'
+      ? r.low<=level+rtol&&r.low>=level-rtol*1.8&&r.close>level
+      : r.high>=level-rtol&&r.high<=level+rtol*1.8&&r.close<level;
+    if(retest){events.push({type:'PB',side,index:j,price:r.close,level});break;}
+   }
+  }
+ }
+ // Keep a small, non-repetitive set of the newest chart events.
+ const unique=[];
+ for(const e of events.sort((a,b)=>b.index-a.index)){
+  if(!unique.some(x=>x.type===e.type&&x.side===e.side&&Math.abs(x.index-e.index)<=2))unique.push(e);
+  if(unique.length>=4)break;
+ }
+ return unique.sort((a,b)=>a.index-b.index);
+}
+
+function drawChart(){
+ const b=candles;if(!b.length)return;
+ let c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth||900,h=260,dpr=window.devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const a=b.slice(-100),sym=$('symbol')?.value||'EUR/USD',lastClose=a[a.length-1].close;
+ const current=liveQuote?.price??lastClose,levels=findPriceActionLevels(a,current),fvgChart=detectFVG(b,current);
+ levels.supports=levels.supports.slice(0,2);levels.resistances=levels.resistances.slice(0,2);
+ const vals=[...a.flatMap(x=>[x.low,x.high]),current,...levels.supports.map(x=>x.price),...levels.resistances.map(x=>x.price)];
+ let lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.11||Math.abs(current)*.001;lo-=pad;hi+=pad;
+ const left=8,right=70,top=12,bottom=h-22,plotW=w-left-right,y=v=>top+(hi-v)/(hi-lo)*(bottom-top),step=plotW/a.length,cw=Math.max(2,step*.58);
+ ctx.font='10px Tahoma';ctx.textAlign='left';ctx.fillStyle='#91a4b9';ctx.strokeStyle='rgba(145,164,185,.13)';
+ for(let i=0;i<=4;i++){let v=hi-(hi-lo)*i/4,yy=y(v);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right+3,yy);ctx.stroke();ctx.fillText(formatPrice(v,sym),w-right+8,yy+3)}
+ a.forEach((x,i)=>{let xx=left+i*step+step/2;ctx.strokeStyle=x.close>=x.open?'#42d6a0':'#ff7184';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,y(x.high));ctx.lineTo(xx,y(x.low));ctx.stroke();ctx.fillRect(xx-cw/2,y(Math.max(x.open,x.close)),cw,Math.max(1,y(Math.min(x.open,x.close))-y(Math.max(x.open,x.close))))});
+ // Highlight the nearest two unfilled fair-value gaps; zones remain behind price candles.
+ fvgChart.zones.slice(-1).forEach(z=>{
+  const x0=left+Math.max(0,z.index-(b.length-a.length))*step;
+  const yy=y(z.top),hh=Math.max(2,y(z.bottom)-yy);
+  ctx.save();ctx.fillStyle=z.type==='BULLISH'?'rgba(66,214,160,.13)':'rgba(255,113,132,.13)';
+  ctx.strokeStyle=z.type==='BULLISH'?'rgba(66,214,160,.65)':'rgba(255,113,132,.65)';
+  ctx.fillRect(x0,yy,Math.max(12,w-right-x0),hh);ctx.strokeRect(x0,yy,Math.max(12,w-right-x0),hh);
+  ctx.fillStyle=z.type==='BULLISH'?'#42d6a0':'#ff7184';ctx.font='bold 9px Tahoma';ctx.textAlign='left';ctx.fillText(z.type==='BULLISH'?'FVG+':'FVG−',x0+3,yy+10);ctx.restore();
+ });
+ const cc=b.map(x=>x.close),e1=ema(cc,20).slice(-100),e2=ema(cc,50).slice(-100);
+ [[e1,'#70baff'],[e2,'#f2c969']].forEach(([ar,col])=>{ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=1.35;ar.forEach((v,i)=>{let xx=left+i*step+step/2;i?ctx.lineTo(xx,y(v)):ctx.moveTo(xx,y(v))});ctx.stroke()});
+ const drawLevel=(level,color)=>{const yy=y(level.price);ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle=color;ctx.lineWidth=1.35;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right+3,yy);ctx.stroke();ctx.restore()};
+ levels.supports.forEach(x=>drawLevel(x,'#42d6a0'));levels.resistances.forEach(x=>drawLevel(x,'#ff7184'));
+ // Plot only the latest confirmed price-action events to keep the chart uncluttered.
+ const paEvents=detectPriceActionEvents(b);
+ const markerStyle={BO:{color:'#83bfff',label:'BO'},PB:{color:'#f2c969',label:'PB'},FF:{color:'#ff8c9b',label:'FF'}};
+ paEvents.forEach(ev=>{
+  const localIndex=ev.index-(b.length-a.length);
+  if(localIndex<0||localIndex>=a.length)return;
+  const bar=a[localIndex],xx=left+localIndex*step+step/2,style=markerStyle[ev.type];
+  const yy=ev.side==='BUY'?y(bar.low)+13:y(bar.high)-13;
+  ctx.save();ctx.fillStyle=style.color;ctx.beginPath();ctx.arc(xx,yy,9,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#102033';ctx.font='bold 7px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(style.label,xx,yy+.3);ctx.restore();
+ });
+ const evBox=$('paEvents');
+ if(evBox){
+  evBox.innerHTML=paEvents.length?paEvents.slice(-3).reverse().map(ev=>{
+   const title=ev.type==='BO'?'شکست':ev.type==='PB'?'پولبک':'شکست جعلی';
+   const direction=ev.side==='BUY'?'صعودی':'نزولی';
+   return `<span class="pa-chip ${ev.type.toLowerCase()}">${title} ${direction} · ${formatPrice(ev.level,sym)}</span>`;
+  }).join(''):'در ۴۵ کندل اخیر، رویداد تأییدشده‌ای پیدا نشد.';
+ }
+ const py=y(current);ctx.save();ctx.setLineDash([3,3]);ctx.strokeStyle='#f5f7fb';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right+3,py);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#f5f7fb';ctx.fillRect(w-right+6,py-9,right-8,18);ctx.fillStyle='#111827';ctx.font='bold 9px Tahoma';ctx.textAlign='center';ctx.fillText(formatPrice(current,sym),w-right/2+2,py+3);ctx.restore();
+ const levelHTML=(arr,kind)=>arr.length?arr.map((x,i)=>`<div class="sr-item"><span>${kind}${i+1}</span><b>${formatPrice(x.price,sym)}</b><small>${Math.abs(current-x.price).toFixed(priceDigits(sym))} فاصله</small></div>`).join(''):'<div class="sr-empty">سطح معتبر نزدیک پیدا نشد</div>';
+ const sup=$('supportLevels'),res=$('resistanceLevels');if(sup)sup.innerHTML=levelHTML(levels.supports,'S');if(res)res.innerHTML=levelHTML(levels.resistances,'R');
+}
+
+function toTVSymbol(sym){
+ const s=(sym||'').replace(/\s/g,'').toUpperCase(),fx=s.replace('/','');
+ if(s==='XAU/USD')return 'OANDA:XAUUSD';
+ const cryptos=['BTC/USD','ETH/USD','BNB/USD','SOL/USD','XRP/USD','ADA/USD','DOGE/USD','LTC/USD','AVAX/USD','LINK/USD','TRX/USD','DOT/USD','BCH/USD'];
+ if(cryptos.includes(s))return 'BINANCE:'+s.replace('/','').replace('USD','USDT');
+ return 'FX:'+fx;
+}
+function syncTradingViewComparison(){
+ const sym=$('symbol')?.value||'EUR/USD',tvSym=toTVSymbol(sym),interval=$('tvInterval')?.value||'15';
+ const map={'5':'5m','15':'15m','60':'1h','240':'4h'},tf=map[interval]||'15m';
+ const selector=$('tvSymbol');
+ if(selector){let opt=[...selector.options].find(o=>o.value===tvSym);if(!opt){opt=document.createElement('option');opt.value=tvSym;opt.textContent=tvSym;selector.add(opt)}selector.value=tvSym}
+ [ $('tvTechnicalWidget'), $('tvCompareWidget') ].filter(Boolean).forEach(host=>{
+  const widget=document.createElement('tv-technical-analysis');
+  widget.setAttribute('symbol',tvSym);widget.setAttribute('interval',tf);widget.setAttribute('theme','dark');widget.setAttribute('display-mode','compact');widget.setAttribute('locale','en');host.replaceChildren(widget);
+ });
+ const frame=$('tvFrame');if(frame)frame.src='https://www.tradingview.com/widgetembed/?symbol='+encodeURIComponent(tvSym)+'&interval='+interval+'&theme=dark&style=1&locale=en&hideideas=true&withdateranges=true';
+ const meta=$('tvCompareMeta');if(meta)meta.textContent=tvSym+' · '+tf;
+}
+
+function updateTVChart(){syncTradingViewComparison();}
+
+function seedDec13DailyJournal(){
+ const key='pfx_trades_pro',id='manual-daily-btc-2026-12-13';
+ let a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+ if(a.some(t=>t.id===id))return;
+ a.unshift({id,date:'2026-12-13T09:01:00.000Z',symbol:'BTCUSD',side:'خلاصه روز · ۲ معامله',gross:2.78,commission:0.12,net:2.66,lot:0,count:2,kind:'daily-summary'});
+ localStorage.setItem(key,JSON.stringify(a));
+}
+function addTrade(){
+ const gross=Number($('pnl').value),lot=Number($('tradeLot').value),fee=lot*settings().commission;
+ if(!Number.isFinite(gross)||!Number.isFinite(lot)||lot<=0)return alert('سود/زیان ناخالص و حجم لات را وارد کن.');
+ let t={date:new Date().toISOString(),symbol:$('tradeSymbol').value,side:$('side').value,gross,commission:fee,net:gross-fee,lot};
+ let a=JSON.parse(localStorage.getItem('pfx_trades_pro')||'[]');a.unshift(t);localStorage.setItem('pfx_trades_pro',JSON.stringify(a));renderTrades();$('pnl').value='';
+}
+function renderTrades(){
+ if(!$('trades'))return;
+ let a=JSON.parse(localStorage.getItem('pfx_trades_pro')||'[]');$('trades').innerHTML=a.slice(0,40).map(t=>`<tr><td>${new Date(t.date).toLocaleDateString('fa-IR')}</td><td>${t.symbol}</td><td>${t.side}</td><td>$${Number(t.commission||0).toFixed(2)}</td><td style="color:${t.net>=0?'var(--green)':'var(--red)'}">$${Number(t.net||0).toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="5">هنوز معامله‌ای ثبت نشده</td></tr>';
+ const actual=a.filter(t=>t.kind!=='daily-summary');
+ $('tradeCount').textContent=a.reduce((s,t)=>s+(t.count||1),0);let net=a.reduce((s,t)=>s+Number(t.net||0),0),wins=actual.filter(t=>t.net>0).length,fees=a.reduce((s,t)=>s+Number(t.commission||0),0);
+ $('netTotal').textContent='$'+net.toFixed(2);$('winRate').textContent=actual.length?(wins/actual.length*100).toFixed(1)+'%':'برای خلاصه روزانه محاسبه نشده';$('feesTotal').textContent='$'+fees.toFixed(2);
+}
+function downloadFile(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+function backup(){let d={app:'ALI FOREX',version:'3.0',settings:settings(),signals:JSON.parse(localStorage.getItem('pfx_signal_log')||'[]'),signalDuplicates:Number(localStorage.getItem('pfx_signal_dupes')||0),economicNews:getEconomicNews(),trades:JSON.parse(localStorage.getItem('pfx_trades_pro')||'[]'),marketData:JSON.parse(localStorage.getItem('pfx_last_data_'+$('symbol').value)||'null'),journal:journalEntries(),journalCapital:journalCapitalSettings(),withdrawals:withdrawalEntries(),balanceAnchor:aliBalanceAnchor()};downloadFile('ALI_FOREX_BACKUP.json',JSON.stringify(d,null,2),'application/json')}
+function journalBackup(){
+ const d={app:'ALI FOREX · ژورنال موفقیت',backupType:'journal-only',version:'49',
+  exportedAt:new Date().toISOString(),journal:journalEntries(),journalCapital:journalCapitalSettings(),
+  withdrawals:withdrawalEntries(),balanceAnchor:typeof aliBalanceAnchor==='function'?aliBalanceAnchor():null};
+ downloadFile('JOURNAL_MOAFAGHIAT_BACKUP.json',JSON.stringify(d,null,2),'application/json');
+}
+function importJournalBackupFile(file){
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   if(!Array.isArray(d.journal)||!d.journalCapital)throw new Error('ساختار فایل پشتیبان ژورنال معتبر نیست.');
+   if(!confirm('اطلاعات ژورنال، سرمایه و برداشت‌های فعلی با اطلاعات فایل جایگزین شود؟ ابتدا از اطلاعات فعلی پشتیبان بگیر.'))return;
+   journalSave(d.journal);
+   localStorage.setItem(JCAP_KEY,JSON.stringify(d.journalCapital));
+   if(Array.isArray(d.withdrawals))withdrawalSave(d.withdrawals);
+   if(d.balanceAnchor&&typeof ALI_BALANCE_ANCHOR_KEY!=='undefined')localStorage.setItem(ALI_BALANCE_ANCHOR_KEY,JSON.stringify(d.balanceAnchor));
+   if(typeof journalRender==='function')journalRender();
+   alert('پشتیبان ژورنال موفقیت با موفقیت بازیابی شد.');
+  }catch(e){alert(e.message||'فایل پشتیبان قابل بازیابی نیست.');}
+ };
+ reader.readAsText(file);
+}
+function exportTrades(){let a=JSON.parse(localStorage.getItem('pfx_trades_pro')||'[]'),rows=['date,symbol,side,lot,gross,commission,net',...a.map(t=>[t.date,t.symbol,t.side,t.lot,t.gross,t.commission,t.net].join(','))];downloadFile('PRIVATE_FX_TRADES.csv',rows.join('\n'),'text/csv')}
+function clearData(){if(confirm('همه سیگنال‌ها و معاملات ذخیره‌شده پاک شوند؟')){['pfx_signal_log','pfx_trades_pro'].forEach(k=>localStorage.removeItem(k));renderTrades();setMsg('تاریخچه پاک شد.')}}
+$('restoreFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!confirm('پشتیبان جایگزین اطلاعات فعلی شود؟'))return;localStorage.setItem('pfx_signal_log',JSON.stringify(d.signals||[]));localStorage.setItem('pfx_trades_pro',JSON.stringify(d.trades||[]));if(d.journal)localStorage.setItem(JOURNAL_KEY,JSON.stringify(d.journal));if(d.journalCapital)localStorage.setItem(JCAP_KEY,JSON.stringify(d.journalCapital));if(d.withdrawals)localStorage.setItem(WITHDRAWAL_KEY,JSON.stringify(d.withdrawals));if(d.balanceAnchor)localStorage.setItem(ALI_BALANCE_ANCHOR_KEY,JSON.stringify(d.balanceAnchor));renderTrades();if(typeof journalRender==='function')journalRender();alert('بازیابی انجام شد.')}catch(x){alert('فایل پشتیبان نامعتبر است.')}};r.readAsText(f)});
+function init(){
+ try{let s=JSON.parse(localStorage.getItem(KEY)||'{}');for(let [k,id] of Object.entries({capital:'capital',risk:'risk',lot:'lotSize',commission:'commissionPerLot',spread:'spreadPips',pipValue:'pipValue',atrMult:'atrMult',targetR:'targetR',threshold:'threshold',pullbackTol:'pullbackTol'})){if(s[k]!=null)$(id).value=s[k]}}catch(e){}
+ const savedKeys=getApiKeys();$('apiKey').value=savedKeys[0]||'';if($('apiKey2'))$('apiKey2').value=savedKeys[1]||'';$('clock').textContent=new Date().toLocaleString('fa-IR');
+ document.querySelectorAll('input,select').forEach(el=>{if(!['apiKey','symbol','tvSymbol','tvInterval'].includes(el.id))el.addEventListener('change',saveSettings)});
+ updateTVChart();updateCosts();seedDec13DailyJournal();renderTrades();
+ $('applyTrendoPrice')?.addEventListener('click',applyTrendoReference);
+ $('readTrendoImage')?.addEventListener('click',readTrendoQuoteImage);
+ $('clearTrendoImage')?.addEventListener('click',clearTrendoQuoteImage);
+ const showTrendoImage=e=>{
+  const file=e.target.files?.[0],img=$('trendoQuotePreview');
+  if(file&&img){
+   const other=e.target.id==='trendoQuoteImage'?'trendoCameraImage':'trendoQuoteImage';
+   if($(other))$(other).value='';
+   img.src=URL.createObjectURL(file);img.style.display='block';
+   $('trendoOcrStatus').textContent='تصویر انتخاب شد. برای استخراج ASK و BID دکمه «خواندن اعداد از عکس» را بزن.';
+  }
+ };
+ $('trendoQuoteImage')?.addEventListener('change',showTrendoImage);
+ $('trendoCameraImage')?.addEventListener('change',showTrendoImage);
+ $('chooseTrendoGallery')?.addEventListener('click',()=>$('trendoQuoteImage')?.click());
+ $('captureTrendoCamera')?.addEventListener('click',()=>$('trendoCameraImage')?.click());
+
+ loadFeedCalibration();restoreTrendoReferences();renderFeedCalibration($('symbol').value);
+ $('symbol')?.addEventListener('change',()=>{restoreTrendoReferences();renderFeedCalibration($('symbol').value);syncTradingViewComparison();const ec=$('engineCompareSignal'),em=$('engineCompareMeta');if(ec){ec.textContent='نیازمند تحلیل';ec.className='compare-signal wait'}if(em)em.textContent=$('symbol').value+' · برای دریافت نظر موتور تحلیل را اجرا کن';});
+ const newsEnv=$('newsWarning');
+ if(location.protocol==='file:' && !('Notification' in window)){
+  newsEnv.textContent='این مرورگر در حالت بازکردن فایل محلی اعلان سیستمی را ارائه نمی‌کند؛ هشدار داخل صفحه فعال است. برای اعلان گوشی باید نسخه روی HTTPS اجرا شود.';
+ }
+}
+
+function wrapCardsAsAccordions(){
+ const main=document.querySelector('main');
+ if(!main)return;
+ [...main.children].forEach((node,index)=>{
+  if(node.tagName!=='SECTION'||node.classList.contains('wealth-hero'))return;
+  const title=node.querySelector('h2')?.textContent?.trim()||'بخش نرم‌افزار';
+  const details=document.createElement('details');
+  details.className='pfx-fold';
+  details.id='fold-'+(node.id||('section-'+index));
+  // Keep the main signal panel expanded; collapse all secondary panels.
+  if(node.querySelector('#symbol'))details.open=true;
+  const summary=document.createElement('summary');
+  summary.textContent=title;
+  node.parentNode.insertBefore(details,node);
+  details.appendChild(summary);
+  details.appendChild(node);
+ });
+}
+function openNewsPanel(){
+ const card=$('economicNewsCard');
+ const fold=card?.closest('details.pfx-fold');
+ if(fold)fold.open=true;
+ card?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+wrapCardsAsAccordions();
+init();window.addEventListener('resize',drawChart);
+
+const JOURNAL_KEY='private_fx_ali_journal_v1';
+function journalDate(d=new Date()){
+ try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+ catch(e){return d.toLocaleDateString('fa-IR')}
+}
+function journalEntries(){try{return JSON.parse(localStorage.getItem(JOURNAL_KEY)||'[]')}catch(e){return []}}
+function journalSave(a){localStorage.setItem(JOURNAL_KEY,JSON.stringify(a))}
+function journalWeekStart(d){const x=new Date(d);const day=x.getDay();const diff=(day+1)%7;x.setHours(0,0,0,0);x.setDate(x.getDate()-diff);return x}
+const JCAP_KEY='private_fx_journal_capital_v1';
+const WITHDRAWAL_KEY='ali_forex_withdrawals_v1';
+function withdrawalEntries(){try{return JSON.parse(localStorage.getItem(WITHDRAWAL_KEY)||'[]')}catch(e){return []}}
+function withdrawalSave(rows){localStorage.setItem(WITHDRAWAL_KEY,JSON.stringify(rows))}
+function withdrawalsSinceStart(){
+ const start=new Date(journalCapitalSettings().start+'T00:00:00');
+ return withdrawalEntries().filter(x=>{const d=new Date(x.ts);return Number.isFinite(d.getTime())&&d>=start});
+}
+function withdrawalTotalSinceStart(){return withdrawalsSinceStart().reduce((sum,x)=>sum+Number(x.amount||0),0)}
+function withdrawalAdd(){
+ const amount=Number($('withdrawAmount')?.value),dateValue=$('withdrawDate')?.value;
+ if(!(Number.isFinite(amount)&&amount>0)){ $('withdrawMsg').textContent='مبلغ برداشت باید بیشتر از صفر باشد.';return; }
+ if(!dateValue){$('withdrawMsg').textContent='تاریخ برداشت را وارد کن.';return;}
+ const date=new Date(dateValue+'T00:00:00');
+ if(!Number.isFinite(date.getTime())||date>new Date(new Date().toDateString())){$('withdrawMsg').textContent='تاریخ برداشت معتبر و غیرآینده وارد کن.';return;}
+ const current=aliCurrentBalance();
+ if(amount>current+0.000001){$('withdrawMsg').textContent='مبلغ برداشت از موجودی محاسباتی بیشتر است. موجودی فعلی: $'+current.toFixed(2);return;}
+ const rows=withdrawalEntries();
+ rows.push({id:'w'+Date.now()+Math.random().toString(16).slice(2,6),ts:date.toISOString(),date:dateValue,amount:Number(amount.toFixed(2)),note:$('withdrawNote').value.trim(),source:'trendo_withdrawal'});
+ withdrawalSave(rows);$('withdrawAmount').value='';$('withdrawNote').value='';
+ journalRender();$('withdrawMsg').textContent='برداشت $'+amount.toFixed(2)+' ثبت شد و از سرمایه فعلی کسر شد.';
+}
+function withdrawalDelete(id){
+ if(!confirm('این برداشت از سوابق حذف شود؟'))return;
+ withdrawalSave(withdrawalEntries().filter(x=>x.id!==id));journalRender();
+}
+
+function journalCapitalSettings(){
+ let s={initial:33.93,start:"2026-12-10"};
+ try{s={...s,...JSON.parse(localStorage.getItem(JCAP_KEY)||'{}')}}catch(e){}
+ return s;
+}
+function normalizeCapitalInput(v){
+ const raw=String(v??'').trim().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/،/g,'.').replace(/,/g,'.').replace(/[^0-9.]/g,'');
+ const n=Number(raw);return Number.isFinite(n)&&n>0?n:null;
+}
+function journalSaveCapital(sourceId){
+ const source=$(sourceId||'heroInitialInput'),parsed=normalizeCapitalInput(source?.value);
+ if(parsed===null){
+  const old=journalCapitalSettings().initial||33.93;
+  if($('heroInitialInput'))$('heroInitialInput').value=old;
+  if($('jInitialCapital'))$('jInitialCapital').value=old;
+  if($('heroCapitalStatus'))$('heroCapitalStatus').textContent='مبلغ معتبر بزرگ‌تر از صفر وارد کن.';
+  return false;
+ }
+ const s={initial:parsed,start:$('jStartDate')?.value||journalCapitalSettings().start||new Date().toISOString().slice(0,10)};
+ localStorage.setItem(JCAP_KEY,JSON.stringify(s));
+ if($('heroInitialInput'))$('heroInitialInput').value=parsed;
+ if($('jInitialCapital'))$('jInitialCapital').value=parsed;
+ if($('capital'))$('capital').value=parsed;
+ if($('heroCapitalStatus'))$('heroCapitalStatus').textContent='سرمایه اولیه $'+parsed.toFixed(2)+' ذخیره شد.';
+ journalRender();saveSettings();return true;
+}
+function journalSinceStart(){
+ const s=journalCapitalSettings(),start=new Date(s.start+'T00:00:00');
+ const entries=journalEntries().filter(x=>new Date(x.ts)>=start);
+ return {settings:s,entries,net:entries.reduce((v,x)=>v+Number(x.net||0),0)};
+}
+function journalTradingLocked(){
+ const d=journalSinceStart();
+ return d.net<=-3;
+}
+
+// One-time import of the user's confirmed Trendo daily net result for 2026-12-13.
+(function addConfirmedDec13JournalResult(){
+ const flag='ali_journal_dec13_btc_net266_v1';
+ if(localStorage.getItem(flag)==='done')return;
+ const entries=journalEntries();
+ const id='ali-day-20261213-btc-net-266';
+ if(!entries.some(x=>x.id===id)){
+  entries.push({
+   id,ts:'2026-12-13T12:30:00+03:30',jalali:'۱۴۰۵/۰۹/۲۲',
+   symbol:'BTCUSD · خلاصه ۲ معامله',
+   net:2.66,count:2,source:'daily_component',
+   note:'سود خالص تأییدشده طبق تصویر Trendo: ۲ معامله؛ سود ناخالص ۲٫۷۸ دلار، کمیسیون مجموع ۰٫۱۲ دلار، سود خالص ۲٫۶۶ دلار. به‌صورت یک خلاصه روزانه ثبت شده تا دوباره‌شماری نشود.'
+  });
+  journalSave(entries);
+ }
+ localStorage.setItem(flag,'done');
+})();
+
+
+// Current-balance anchor: broker-confirmed balance on 2026-12-15.
+// Historical journal rows remain visible, but are NOT added again to this live balance.
+const ALI_BALANCE_ANCHOR_KEY='ali_forex_balance_anchor_v1';
+function aliBalanceAnchor(){
+ let a=null;
+ try{a=JSON.parse(localStorage.getItem(ALI_BALANCE_ANCHOR_KEY)||'null')}catch(e){}
+ if(!a||Number(a.balance)!==58.62){
+  a={balance:58.62,ts:'2026-12-15T15:10:00+03:30',source:'Trendo-confirmed'};
+  localStorage.setItem(ALI_BALANCE_ANCHOR_KEY,JSON.stringify(a));
+ }
+ return a;
+}
+function aliCurrentBalance(){
+ const anchor=aliBalanceAnchor(),t0=new Date(anchor.ts).getTime();
+ const futureNet=journalEntries()
+  .filter(x=>{const t=new Date(x.ts).getTime();return Number.isFinite(t)&&t>t0&&x.source!=='balance_adjustment'})
+  .reduce((s,x)=>s+Number(x.net||0),0);
+ const futureWithdrawals=withdrawalEntries()
+  .filter(x=>{const t=new Date(x.ts).getTime();return Number.isFinite(t)&&t>t0})
+  .reduce((s,x)=>s+Number(x.amount||0),0);
+ return Number((Number(anchor.balance)+futureNet-futureWithdrawals).toFixed(2));
+}
+
+function journalRender(){
+ const a=journalEntries(),now=new Date(),todayKey=now.toDateString(),weekStart=journalWeekStart(now),monthStart=parseJournalDate(journalDate(now).replace(/[^/]+$/,'01'))||new Date(now.getFullYear(),now.getMonth(),1);
+ const cap=journalCapitalSettings(),since=journalSinceStart(),initial=Number(cap.initial)||0,withdrawn=withdrawalTotalSinceStart(),current=initial+since.net-withdrawn,locked=since.net<=-3;
+ if($('jInitialCapital'))$('jInitialCapital').value=cap.initial;
+ if($('heroInitialInput'))$('heroInitialInput').value=cap.initial;
+ if($('jStartDate'))$('jStartDate').value=cap.start;
+ if($('jBaseCapital'))$('jBaseCapital').textContent='$'+initial.toFixed(2);
+ if($('jSinceStart')){$('jSinceStart').textContent=(since.net<0?'−$':'$')+Math.abs(since.net).toFixed(2);$('jSinceStart').style.color=since.net>0?'#55d6a5':since.net<0?'#ff7788':''}
+ if($('jCurrentCapital')){$('jCurrentCapital').textContent='$'+current.toFixed(2);$('jCurrentCapital').style.color=current>0?'#55d6a5':'#ff7788'}
+ if($('heroCapital'))$('heroCapital').textContent='$'+current.toFixed(2);
+ if($('capital'))$('capital').value=Math.max(0,current).toFixed(2);
+ const anchor=aliBalanceAnchor(),withdrawalsAfterAnchor=withdrawalEntries().filter(x=>new Date(x.ts).getTime()>new Date(anchor.ts).getTime()).reduce((s,x)=>s+Number(x.amount||0),0),displayPnL=Number((current+withdrawalsAfterAnchor-initial).toFixed(2));if($('heroPnL')){$('heroPnL').textContent=(displayPnL<0?'−$':'$')+Math.abs(displayPnL).toFixed(2);$('heroPnL').style.color=displayPnL>0?'#55e0ad':displayPnL<0?'#ff7188':'#f5f7f6'}
+ if($('jRiskLock')){$('jRiskLock').textContent=locked?'⛔ معامله ممنوع: زیان تجمعی از تاریخ شروع به ۳ دلار یا بیشتر رسیده است. تا بازبینی حساب و ثبت سرمایه/دوره جدید، معامله دمو جدید باز نکن.':'وضعیت حساب: مجاز به معامله دمو. با رسیدن زیان تجمعی به ۳ دلار، بازکردن معامله جدید قفل می‌شود.';$('jRiskLock').style.background=locked?'rgba(170,35,55,.22)':'rgba(38,115,77,.12)';$('jRiskLock').style.borderColor=locked?'#c54b5d':'#26734d'}
+ const sum=list=>list.reduce((s,x)=>s+Number(x.net||0),0);
+ const periodEntries=a.filter(x=>x.source!=='balance_adjustment'&&x.source!=='detail_reference');
+ const today=periodEntries.filter(x=>new Date(x.ts).toDateString()===todayKey),week=periodEntries.filter(x=>new Date(x.ts)>=weekStart),month=periodEntries.filter(x=>new Date(x.ts)>=monthStart);
+ const vals=[['jToday',sum(today)],['jWeek',sum(week)],['jMonth',sum(month)],['jTotal',sum(a.filter(x=>x.source!=='detail_reference'&&x.source!=='balance_adjustment'))]];
+ vals.forEach(([id,v])=>{const el=$(id);if(el){el.textContent=(v<0?'−$':'$')+Math.abs(v).toFixed(2);el.style.color=v>0?'#55d6a5':v<0?'#ff7788':''}});
+ if($('jTodayDate'))$('jTodayDate').textContent=journalDate(now);
+ if($('jMonthName'))$('jMonthName').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(now);
+ if($('jCount'))$('jCount').textContent=a.reduce((n,x)=>n+(Number(x.count)||1),0)+' معامله';
+ if($('jDate')&&!$('jDate').value)$('jDate').value=journalDate(now);
+ if($('journalRows'))$('journalRows').innerHTML=a.slice().reverse().slice(0,150).map(x=>{
+  const n=Number(x.net)||0,isAdjustment=x.source==='balance_adjustment',positive=n>=0;
+  const color=isAdjustment?'#aab6c4':positive?'#20c879':'#ff5268';
+  const label=isAdjustment?'تطبیق مانده حساب':positive?'سود':'ضرر';
+  const amount=(positive?'+':'−')+'$'+Math.abs(n).toFixed(2);
+  const note=String(x.note||'').replace(/[<>]/g,'');
+  return `<article class="journal-card">
+   <div class="journal-card-main">
+    <div class="journal-card-top"><span class="journal-card-symbol">${x.symbol||'—'}</span><strong style="color:${color}">${label}</strong></div>
+    <div class="journal-card-meta"><span>${x.jalali||journalDate(new Date(x.ts))}</span>${x.side?`<span>${x.side}</span>`:''}${x.volume?`<span>حجم ${x.volume}</span>`:''}</div>
+   </div>
+   <div class="journal-card-amount" style="color:${color}">${amount}</div>
+   ${note?`<div class="journal-card-note">${note}</div>`:''}
+   <button class="secondary journal-card-delete" onclick="journalDelete('${x.id}')">حذف</button>
+  </article>`;
+ }).join('')||'<div class="journal-empty">هنوز معامله‌ای ثبت نشده است.</div>';
+ const wRows=withdrawalsSinceStart();
+ if($('jWithdrawTotal'))$('jWithdrawTotal').textContent='$'+withdrawn.toFixed(2);
+ if($('jBalanceAfterWithdrawals'))$('jBalanceAfterWithdrawals').textContent='$'+current.toFixed(2);
+ if($('withdrawDate')&&!$('withdrawDate').value)$('withdrawDate').value=new Date().toISOString().slice(0,10);
+ if($('withdrawalRows'))$('withdrawalRows').innerHTML=wRows.slice().reverse().map(x=>{
+  const amount=Number(x.amount)||0,note=String(x.note||'').replace(/[<>]/g,'');
+  const d=x.date||new Date(x.ts).toISOString().slice(0,10);
+  return `<article class="journal-card"><div class="journal-card-main"><div class="journal-card-top"><span class="journal-card-symbol">برداشت Trendo</span><strong style="color:#e8c47b">برداشت</strong></div><div class="journal-card-meta"><span>${d}</span></div></div><div class="journal-card-amount" style="color:#e8c47b">−$${amount.toFixed(2)}</div>${note?`<div class="journal-card-note">${note}</div>`:''}<button class="secondary journal-card-delete" onclick="withdrawalDelete('${x.id}')">حذف</button></article>`;
+ }).join('')||'<div class="journal-empty">هنوز برداشتی ثبت نشده است.</div>';
+ renderEnginePerformanceCompare();
+}
+
+function isFutureCalendarDate(d){
+ if(!(d instanceof Date) || !Number.isFinite(d.getTime())) return false;
+ const now=new Date();
+ const candidate=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ return candidate.getTime()>today.getTime();
+}
+
+function parseJournalDate(value){
+ const v=value.trim().replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[\u200e\u200f]/g,'');
+ const m=v.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})$/);if(!m)return null;
+ const [y,mo,day]=m.slice(1).map(Number);if(y<1300||y>1500||mo<1||mo>12||day<1||day>31)return null;
+ const f=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+ const start=new Date(y+621,2,18,12);for(let i=0;i<370;i++){const d=new Date(start);d.setDate(d.getDate()+i);const parts=Object.fromEntries(f.formatToParts(d).map(p=>[p.type,p.value]));if(+parts.year===y&&+parts.month===mo&&+parts.day===day)return d;}return null;
+}
+
+// Add confirmed closed trades from the user's 2026-12-11 Trendo screenshot exactly once.
+(function seedAliTrades20261211(){
+ const flag='private_fx_ali_seed_20261211_closed_v1';
+ if(localStorage.getItem(flag)==='done') return;
+ const rows=[
+  {id:'ali-20261211-nzdusd-152724',ts:'2026-12-11T15:27:24+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'NZD/USD',net:0.16,note:'معامله واقعی بسته‌شده در Trendo؛ SELL؛ نتیجه خالص نمایش‌داده‌شده',source:'manual'},
+  {id:'ali-20261211-eurusd-144245',ts:'2026-12-11T14:42:45+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'EUR/USD',net:0.50,note:'معامله واقعی بسته‌شده در Trendo؛ SELL؛ نتیجه خالص نمایش‌داده‌شده',source:'manual'},
+  {id:'ali-20261211-usdjpy-144241',ts:'2026-12-11T14:42:41+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'USD/JPY',net:0.50,note:'معامله واقعی بسته‌شده در Trendo؛ BUY؛ نتیجه خالص نمایش‌داده‌شده',source:'manual'},
+  {id:'ali-20261211-audusd-143433',ts:'2026-12-11T14:34:33+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'AUD/USD',net:0.53,note:'معامله واقعی بسته‌شده در Trendo؛ BUY؛ نتیجه خالص نمایش‌داده‌شده',source:'manual'},
+  {id:'ali-20261211-gbpusd-142151',ts:'2026-12-11T14:21:51+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'GBP/USD',net:0.77,note:'معامله واقعی بسته‌شده در Trendo؛ SELL؛ نتیجه خالص نمایش‌داده‌شده',source:'manual'}
+ ];
+ const existing=journalEntries(),ids=new Set(existing.map(x=>x.id));
+ journalSave(existing.concat(rows.filter(x=>!ids.has(x.id))));
+ localStorage.setItem(flag,'done');
+})();
+
+
+// Import today's additional symbol-level profit totals exactly once.
+// Existing five closed trades are already in the journal, so only the differences are added.
+(function seedAliDailySymbolRemainders20261211(){
+ const flag='private_fx_ali_daily_remainders_20261211_v1';
+ if(localStorage.getItem(flag)==='done') return;
+ const rows=[
+  {id:'ali-20261211-rem-eurusd',ts:'2026-12-11T17:00:00+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'EUR/USD · تجمیع روزانه',net:1.88,note:'تکمیل سود تجمیعی نماد طبق تصویر Trendo؛ اختلاف با معامله قبلاً ثبت‌شده کسر شده؛ تعداد معاملات مشخص نیست.',source:'manual'},
+  {id:'ali-20261211-rem-usdjpy',ts:'2026-12-11T17:00:01+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'USD/JPY · تجمیع روزانه',net:0.59,note:'تکمیل سود تجمیعی نماد طبق تصویر Trendo؛ اختلاف با معامله قبلاً ثبت‌شده کسر شده؛ تعداد معاملات مشخص نیست.',source:'manual'},
+  {id:'ali-20261211-rem-usdchf',ts:'2026-12-11T17:00:02+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'USD/CHF · تجمیع روزانه',net:2.20,note:'سود تجمیعی نماد طبق تصویر Trendo؛ جزئیات و تعداد معاملات در تصویر مشخص نیست.',source:'manual'},
+  {id:'ali-20261211-rem-usdcad',ts:'2026-12-11T17:00:03+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'USD/CAD · تجمیع روزانه',net:-1.03,note:'ضرر تجمیعی نماد طبق تصویر Trendo؛ جزئیات و تعداد معاملات در تصویر مشخص نیست.',source:'manual'},
+  {id:'ali-20261211-rem-gbpusd',ts:'2026-12-11T17:00:04+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'GBP/USD · تجمیع روزانه',net:0.39,note:'تکمیل سود تجمیعی نماد طبق تصویر Trendo؛ اختلاف با معامله قبلاً ثبت‌شده کسر شده؛ تعداد معاملات مشخص نیست.',source:'manual'},
+  {id:'ali-20261211-rem-nzdusd',ts:'2026-12-11T17:00:05+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'NZD/USD · تجمیع روزانه',net:0.20,note:'تکمیل سود تجمیعی نماد طبق تصویر Trendo؛ اختلاف با معامله قبلاً ثبت‌شده کسر شده؛ تعداد معاملات مشخص نیست.',source:'manual'},
+  {id:'ali-20261211-rem-audusd',ts:'2026-12-11T17:00:06+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'AUD/USD · تجمیع روزانه',net:-0.06,note:'تکمیل سود تجمیعی نماد طبق تصویر Trendo؛ اختلاف با معامله قبلاً ثبت‌شده کسر شده؛ تعداد معاملات مشخص نیست.',source:'manual'},
+  {id:'ali-20261211-rounding',ts:'2026-12-11T17:00:07+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'تعدیل گردکردن گزارش روزانه',net:-0.01,note:'جمع ردیف‌های نمادها ۶٫۶۳ دلار است اما مجموع کل Trendo برابر ۶٫۶۲ دلار نمایش داده شده؛ یک سنت برای تطبیق کسر شد.',source:'manual'}
+ ];
+ const existing=journalEntries(),ids=new Set(existing.map(x=>x.id));
+ journalSave(existing.concat(rows.filter(x=>!ids.has(x.id))));
+ localStorage.setItem(flag,'done');
+})();
+
+
+function normalizeOcrDigits(s){return String(s||'').replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[،٫]/g,'.').replace(/٬/g,'').replace(/(?<=\d)\/(?=\d)/g,'.').replace(/,/g,'.')}
+
+let journalLensPending=[];
+function journalLensNormalize(s){
+ return String(s||'')
+  .replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))
+  .replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))
+  .replace(/[،٫٬]/g,'.').replace(/[／⁄]/g,'/')
+  .replace(/\u2212/g,'-').replace(/[←➜➝]/g,'→')
+  .replace(/\u00a0/g,' ').trim();
+}
+function journalLensSide(s){
+ const v=String(s||'').trim().toUpperCase();
+ if(['BUY','خرید','خريذ'].includes(v))return 'BUY';
+ if(['SELL','فروش'].includes(v))return 'SELL';
+ return '';
+}
+function journalLensSymbol(s){
+ const v=String(s||'').trim().toUpperCase().replace(/\s+/g,' ');
+ const map={
+  'BITCOIN':'BTC/USD','BIT COIN':'BTC/USD','بیت کوین':'BTC/USD','بیت‌کوین':'BTC/USD','بیتکوین':'BTC/USD','BTC':'BTC/USD',
+  'ETHEREUM':'ETH/USD','اتریوم':'ETH/USD','ETH':'ETH/USD',
+  'GOLD':'XAU/USD','طلا':'XAU/USD','SILVER':'XAG/USD','نقره':'XAG/USD'
+ };
+ return map[v]||v.replace(/^([A-Z]{3})([A-Z]{3})$/,'$1/$2');
+}
+function journalLensClear(){
+ $('journalLensText').value='';journalLensPending=[];
+ $('journalLensPreview').innerHTML='<tr><td colspan="6">هنوز معامله‌ای استخراج نشده است.</td></tr>';
+ $('journalLensCommitBtn').disabled=true;$('journalLensStatus').textContent='متن پاک شد.';
+}
+function journalLensParse(){
+ const raw=journalLensNormalize($('journalLensText').value);
+ const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out=[];
+ for(let i=0;i<lines.length;i++){
+  // Accept both English and Persian side labels, and English/Persian asset names.
+  const head=lines[i].match(/^(.+?)\s+(BUY|SELL|خرید|فروش)\s+([0-9]+(?:[./][0-9]+)?)$/i);
+  if(!head)continue;
+  const symbol=journalLensSymbol(head[1]),side=journalLensSide(head[2]),volume=Number(head[3].replace('/','.'));
+  if(!symbol||!side||!(volume>0))continue;
+  let amountLine='',priceLine='',timeLine='';
+  for(let j=i+1;j<Math.min(lines.length,i+7);j++){
+   if(/^(.+?)\s+(BUY|SELL|خرید|فروش)\s+[0-9]/i.test(lines[j]))break;
+   if(!amountLine&&/^\s*[-+]?\$?\s*[0-9]+(?:[./][0-9]{1,4})?\s*\$?\s*$/.test(lines[j])){amountLine=lines[j];continue;}
+   if(!timeLine&&/\b[0-2]?\d:[0-5]\d(?::[0-5]\d)?\b/.test(lines[j])){timeLine=(lines[j].match(/\b[0-2]?\d:[0-5]\d(?::[0-5]\d)?\b/)||[])[0];continue;}
+   if(!priceLine&&(/[→]/.test(lines[j])||/^[0-9.]+\s+[0-9.]+$/.test(lines[j])))priceLine=lines[j];
+  }
+  if(!amountLine||!timeLine)continue;
+  const am=amountLine.match(/([-+]?)\s*\$?\s*([0-9]+(?:[./][0-9]{1,4})?)/);if(!am)continue;
+  const amountValue=Number(am[2].replace('/','.'));
+  if(!Number.isFinite(amountValue))continue;
+  // Trendo's explicit minus sign is authoritative. Otherwise positive amounts are profits.
+  const net=amountValue*(am[1]==='-'?-1:1);
+  const vals=priceLine?(priceLine.match(/[0-9]+(?:\.[0-9]+)?/g)||[]):[];
+  out.push({symbol,side,volume,net,time:timeLine,entry:vals.length>=2?Number(vals[0]):null,exit:vals.length>=2?Number(vals[1]):null});
+ }
+ journalLensPending=out;
+ $('journalLensPreview').innerHTML=out.map(x=>`<tr><td>${x.symbol}</td><td>${x.side==='BUY'?'خرید BUY':'فروش SELL'}</td><td>${x.volume}</td><td style="color:${x.net<0?'#ff7788':'#55d6a5'}">${x.net<0?'−$':'$'}${Math.abs(x.net).toFixed(2)}</td><td>${x.time}</td><td>${x.entry===null?'—':x.entry+' ← '+x.exit}</td></tr>`).join('')||'<tr><td colspan="6">معامله‌ای پیدا نشد؛ متن Google Lens را بررسی کن.</td></tr>';
+ $('journalLensCommitBtn').disabled=!out.length;
+ $('journalLensStatus').textContent=out.length?`${out.length} معامله استخراج شد. فارسی و انگلیسی پشتیبانی می‌شوند؛ مبلغ‌ها مطابق متن Lens هستند و کمیسیون دوباره کسر نمی‌شود.`:'معامله‌ای با قالب قابل تشخیص پیدا نشد. نمونه: بیت کوین خرید ۰٫۰۱ یا BITCOIN Buy 0.01.';
+}
+function commitJournalLensTrades(){
+ const status=$('journalLensStatus');
+ if(!journalLensPending.length){status.textContent='ابتدا متن را استخراج کن تا معاملات در پیش‌نمایش ظاهر شوند.';return;}
+ status.textContent='در حال ثبت معاملات در ژورنال…';
+ try{
+  // Date is optional: use the date field when valid, otherwise today's local date.
+  const dateText=String($('jDate')?.value||'').trim();
+  const parsed=dateText?parseJournalDate(dateText):null;
+  if(dateText&&!parsed){status.textContent='تاریخ شمسی واردشده معتبر نیست. آن را اصلاح کن یا خالی بگذار تا تاریخ امروز استفاده شود.';return;}
+  const baseDate=parsed||new Date();
+  if(isFutureCalendarDate(baseDate)){status.textContent='تاریخ معامله نمی‌تواند در آینده باشد.';return;}
+  const entries=journalEntries(),batch=journalLensPending.slice(),existing=new Set(entries.map(x=>x.id));
+  const stamp=Date.now();
+  batch.forEach((x,i)=>{
+   const parts=x.time.split(':').map(Number),ts=new Date(baseDate);
+   ts.setHours(parts[0],parts[1],parts[2]||0,0);
+   const id='lens_'+stamp+'_'+i+'_'+Math.random().toString(16).slice(2,8);
+   if(existing.has(id))return;
+   entries.push({id,ts:ts.toISOString(),jalali:journalDate(baseDate),symbol:x.symbol,side:x.side,volume:x.volume,entryPrice:x.entry,exitPrice:x.exit,net:x.net,note:'ورود از متن Google Lens؛ مبلغ مطابق Trendo؛ کمیسیون دوباره کسر نشده',source:'google-lens'});
+  });
+  journalSave(entries);
+  journalRender();
+  try{if(typeof renderSignalStats==='function')renderSignalStats();}catch(refreshError){}
+  status.textContent=`ثبت موفق: ${batch.length} معامله به ژورنال اضافه شد. تاریخ: ${journalDate(baseDate)}. منطق سیگنال‌دهی تغییر نکرده است.`;
+  $('journalLensText').value='';
+  journalLensPending=[];
+  $('journalLensCommitBtn').disabled=true;
+  $('journalLensPreview').innerHTML='<tr><td colspan="6">معاملات با موفقیت ثبت شدند.</td></tr>';
+ }catch(err){
+  status.textContent='ثبت انجام نشد؛ اطلاعات پاک نشده‌اند. خطا: '+(err&&err.message?err.message:'خطای ذخیره‌سازی');
+ }
+}
+function journalAdd(){
+ const amount=Number($('jAmount').value);if(!(amount>0)){ $('journalMsg').textContent='مبلغی بزرگ‌تر از صفر وارد کن.';return}
+ const date=parseJournalDate($('jDate').value);if(!date||isFutureCalendarDate(date)){ $('journalMsg').textContent='تاریخ شمسی معتبر و غیرآینده وارد کن؛ مانند ۱۴۰۵/۰۹/۲۰.';return }
+ const net=$('jResult').value==='profit'?amount:-amount;
+ const a=journalEntries();a.push({id:'j'+Date.now()+Math.random().toString(16).slice(2,6),ts:date.toISOString(),jalali:journalDate(date),symbol:$('jSymbol').value,side:$('jSide').value,net,note:$('jNote').value.trim(),source:'manual'});
+ journalSave(a);$('jAmount').value='';$('jNote').value='';journalRender();$('journalMsg').textContent='معامله با تاریخ شمسی انتخاب‌شده در ژورنال ثبت شد.';
+}
+function journalDelete(id){if(!confirm('این ردیف از ژورنال حذف شود؟'))return;journalSave(journalEntries().filter(x=>x.id!==id));journalRender()}
+function journalClear(){if(!confirm('تمام سوابق ژورنال موفقیت حذف شود؟ ابتدا از پشتیبان استفاده کن.'))return;journalSave([]);journalRender()}
+function journalExport(){
+ const rows=[['jalali_date','timestamp','symbol','result','net_usd','note'],...journalEntries().map(x=>[x.jalali,x.ts,x.symbol,x.net>=0?'profit':'loss',x.net,x.note||''])];
+ const csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\n');
+ downloadFile('ALI_TRADING_JOURNAL.csv',csv,'text/csv;charset=utf-8');
+}
+
+function journalExportExcel(){
+ const entries=journalEntries(),cap=journalCapitalSettings(),since=journalSinceStart();
+ const today=entries.filter(x=>new Date(x.ts).toDateString()===new Date().toDateString()).reduce((s,x)=>s+Number(x.net||0),0);
+ const week=entries.filter(x=>new Date(x.ts)>=journalWeekStart(new Date())).reduce((s,x)=>s+Number(x.net||0),0);
+ const month=entries.filter(x=>new Date(x.ts)>=(parseJournalDate(journalDate().replace(/[^/]+$/,'01'))||new Date(new Date().getFullYear(),new Date().getMonth(),1))).reduce((s,x)=>s+Number(x.net||0),0);
+ const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const cell=(v,type='String',style='')=>`<Cell${style?` ss:StyleID="${style}"`:''}><Data ss:Type="${type}">${esc(v)}</Data></Cell>`;
+ const row=cells=>`<Row>${cells.join('')}</Row>`;
+ const summary=[
+  row([cell('گزارش عملکرد ALI FOREX','String','title')]),
+  row([cell('سرمایه اولیه'),cell(cap.initial,'Number')]),
+  row([cell('تاریخ شروع'),cell(cap.start)]),
+  row([cell('سود/ضرر از شروع'),cell(since.net,'Number')]),
+  row([cell('مجموع برداشت از شروع'),cell(withdrawalTotalSinceStart(),'Number')]),
+  row([cell('سرمایه فعلی پس از برداشت'),cell(Number(cap.initial)+since.net-withdrawalTotalSinceStart(),'Number')]),
+  row([cell('عملکرد امروز'),cell(today,'Number')]),
+  row([cell('عملکرد این هفته'),cell(week,'Number')]),
+  row([cell('عملکرد این ماه'),cell(month,'Number')]),
+  row([cell('تعداد معاملات ثبت‌شده'),cell(entries.length,'Number')])
+ ].join('');
+ const headers=['تاریخ شمسی','تاریخ و ساعت ثبت','نماد','نتیجه','سود/ضرر خالص (USD)','توضیحات'];
+ const detail=[row(headers.map(x=>cell(x,'String','header'))),...entries.map(x=>row([
+  cell(x.jalali||journalDate(new Date(x.ts))),
+  cell(new Date(x.ts).toLocaleString('fa-IR')),
+  cell(x.symbol),
+  cell(x.net>=0?'سود':'ضرر'),
+  cell(Number(x.net||0),'Number'),
+  cell(x.note||'')
+ ]))].join('');
+ const wHeaders=['تاریخ برداشت','مبلغ برداشت (USD)','توضیحات'];
+ const wDetail=[row(wHeaders.map(x=>cell(x,'String','header'))),...withdrawalsSinceStart().map(x=>row([
+  cell(x.date||new Date(x.ts).toLocaleDateString('fa-IR')),
+  cell(Number(x.amount||0),'Number'),
+  cell(x.note||'')
+ ]))].join('');
+ const xml=`<?xml version="1.0" encoding="UTF-8"?>
+ <?mso-application progid="Excel.Sheet"?>
+ <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles><Style ss:ID="title"><Font ss:Bold="1" ss:Size="14"/></Style><Style ss:ID="header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#173D32" ss:Pattern="Solid"/></Style></Styles>
+ <Worksheet ss:Name="خلاصه"><Table>${summary}</Table></Worksheet>
+ <Worksheet ss:Name="معاملات"><Table>${detail}</Table></Worksheet><Worksheet ss:Name="برداشت‌ها"><Table>${wDetail}</Table></Worksheet>
+ </Workbook>`;
+ downloadFile('ALI_FOREX_Trading_Journal.xls',xml,'application/vnd.ms-excel;charset=utf-8');
+}
+function journalBackup(){downloadFile('ALI_FOREX_JOURNAL_BACKUP.json',JSON.stringify({app:'ALI FOREX',capital:journalCapitalSettings(),entries:journalEntries(),withdrawals:withdrawalEntries()},null,2),'application/json')}
+
+// Seed Ali's confirmed broker history once; preserves any existing journal rows.
+(function seedAliConfirmedHistory(){
+ const flag='private_fx_ali_seed_20261210_v1';
+ if(localStorage.getItem(flag)==='done') return;
+ const rows=[
+  {id:'ali-20261210-usdchf',ts:'2026-12-10T11:58:20',jalali:'۱۴۰۵/۰۹/۱۹',symbol:'USD/CHF',net:1.15,note:'معامله واقعی طبق تصویر بروکر؛ مبلغ ردیف تاریخچه',source:'manual'},
+  {id:'ali-20261210-usdjpy',ts:'2026-12-10T11:58:19',jalali:'۱۴۰۵/۰۹/۱۹',symbol:'USD/JPY',net:0.53,note:'معامله واقعی طبق تصویر بروکر؛ مبلغ ردیف تاریخچه',source:'manual'},
+  {id:'ali-20261210-eurusd',ts:'2026-12-10T11:58:16',jalali:'۱۴۰۵/۰۹/۱۹',symbol:'EUR/USD',net:2.04,note:'معامله واقعی طبق تصویر بروکر؛ مبلغ ردیف تاریخچه',source:'manual'},
+  {id:'ali-20261210-usdcad',ts:'2026-12-10T11:55:34',jalali:'۱۴۰۵/۰۹/۱۹',symbol:'USD/CAD',net:-0.71,note:'معامله واقعی طبق تصویر بروکر؛ مبلغ ردیف تاریخچه',source:'manual'},
+  {id:'ali-20261210-broker-reconcile',ts:'2026-12-10T23:59:00',jalali:'۱۴۰۵/۰۹/۱۹',symbol:'تطبیق بروکر',net:-0.28,note:'تعدیل تطبیقی: جمع ردیف‌های تصویر ۳٫۰۱ دلار است؛ سود خالص روزانه مورد تأیید کاربر ۲٫۷۳ دلار است. علت اختلاف نیازمند تطبیق با صورت‌حساب بروکر.',source:'adjustment'},
+  {id:'ali-prior-unallocated-profit',ts:'2026-12-09T12:00:00',jalali:'تجمیعی؛ تاریخ تفکیکی نامشخص',symbol:'سود قبلی تجمیعی',net:2.10,note:'تعدیل موجودی برای تطبیق سرمایه اولیه ۳۵ دلار با سود روزانه ۲٫۷۳ دلار و موجودی فعلی ۳۹٫۸۳ دلار؛ تاریخ/معاملات جزئی اعلام نشده است.',source:'balance_adjustment'}
+ ];
+ const existing=journalEntries();
+ const ids=new Set(existing.map(x=>x.id));
+ const merged=existing.concat(rows.filter(x=>!ids.has(x.id)));
+ journalSave(merged);
+ let cap=journalCapitalSettings();
+ cap.initial=35;
+ // Set a sufficiently early reporting start only on a fresh profile; don't overwrite a user's chosen date.
+ if(!cap.start || cap.start>'2026-12-09') cap.start='2026-12-09';
+ localStorage.setItem(JCAP_KEY,JSON.stringify(cap));
+ localStorage.setItem(flag,'done');
+})();
+
+
+// Correct Ali's imported journal: yesterday and today are separate dates.
+// Today is built from per-symbol P/L components; there is NO extra +$6.62 trade row.
+(function rebuildAliConfirmedJournal20261211(){
+ const flag='ali_journal_final_rebuild_20261211_v4';
+ if(localStorage.getItem(flag)==='done') return;
+ const importedIds=new Set([
+  'ali-20261210-usdchf','ali-20261210-usdjpy','ali-20261210-eurusd','ali-20261210-usdcad',
+  'ali-20261210-broker-reconcile','ali-prior-unallocated-profit',
+  'ali-20261211-nzdusd-152724','ali-20261211-eurusd-144245','ali-20261211-usdjpy-144241',
+  'ali-20261211-audusd-143433','ali-20261211-gbpusd-142151',
+  'ali-20261211-rem-eurusd','ali-20261211-rem-usdjpy','ali-20261211-rem-usdchf',
+  'ali-20261211-rem-usdcad','ali-20261211-rem-gbpusd','ali-20261211-rem-nzdusd',
+  'ali-20261211-rem-audusd','ali-20261211-rounding',
+  'ali-opening-reconciliation-20261210','ali-daily-net-20261211'
+ ]);
+ const prior=journalEntries().filter(x=>!importedIds.has(x.id) && !String(x.id||'').startsWith('ali-20261211-detail-'));
+ const rows=[
+  {id:'ali-day-20261210-net',ts:'2026-12-10T23:59:00+03:30',jalali:'۱۴۰۵/۰۹/۱۹',symbol:'سود خالص روز قبل',net:2.11,note:'سود خالص روز قبل طبق اصلاح نهایی کاربر؛ جدا از عملکرد امروز.',source:'daily_component'},
+  {id:'ali-day-20261211-eurusd',ts:'2026-12-11T17:00:00+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'EUR/USD · جمع روزانه نماد',net:2.38,note:'جمع سود/ضرر این نماد از گزارش Trendo؛ ردیف تجمیعی نماد، نه یک معامله مستقل.',source:'daily_component'},
+  {id:'ali-day-20261211-usdjpy',ts:'2026-12-11T17:00:01+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'USD/JPY · جمع روزانه نماد',net:1.09,note:'جمع سود/ضرر این نماد از گزارش Trendo؛ ردیف تجمیعی نماد، نه یک معامله مستقل.',source:'daily_component'},
+  {id:'ali-day-20261211-usdchf',ts:'2026-12-11T17:00:02+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'USD/CHF · جمع روزانه نماد',net:2.20,note:'جمع سود/ضرر این نماد از گزارش Trendo؛ ردیف تجمیعی نماد، نه یک معامله مستقل.',source:'daily_component'},
+  {id:'ali-day-20261211-usdcad',ts:'2026-12-11T17:00:03+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'USD/CAD · جمع روزانه نماد',net:-1.03,note:'جمع سود/ضرر این نماد از گزارش Trendo؛ ردیف تجمیعی نماد، نه یک معامله مستقل.',source:'daily_component'},
+  {id:'ali-day-20261211-gbpusd',ts:'2026-12-11T17:00:04+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'GBP/USD · جمع روزانه نماد',net:1.16,note:'جمع سود/ضرر این نماد از گزارش Trendo؛ ردیف تجمیعی نماد، نه یک معامله مستقل.',source:'daily_component'},
+  {id:'ali-day-20261211-nzdusd',ts:'2026-12-11T17:00:05+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'NZD/USD · جمع روزانه نماد',net:0.36,note:'جمع سود/ضرر این نماد از گزارش Trendo؛ ردیف تجمیعی نماد، نه یک معامله مستقل.',source:'daily_component'},
+  {id:'ali-day-20261211-audusd',ts:'2026-12-11T17:00:06+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'AUD/USD · جمع روزانه نماد',net:0.47,note:'جمع سود/ضرر این نماد از گزارش Trendo؛ ردیف تجمیعی نماد، نه یک معامله مستقل.',source:'daily_component'},
+  {id:'ali-day-20261211-rounding',ts:'2026-12-11T17:00:07+03:30',jalali:'۱۴۰۵/۰۹/۲۰',symbol:'تطبیق گردکردن گزارش نمادها',net:-0.01,note:'جمع مبالغ گرد‌شده نمادها ۶٫۶۳ دلار است؛ مجموع تأییدشده معاملات امروز ۶٫۶۲ دلار است. تعدیل یک‌سنتی برای تطبیق گردکردن.',source:'rounding_adjustment'}
+ ];
+ journalSave(prior.concat(rows));
+ localStorage.setItem(JCAP_KEY,JSON.stringify({initial:33.93,start:'2026-12-10'}));
+ localStorage.setItem(flag,'done');
+})();
+
+
+// One-time update: append newly shown trades as detail-only references,
+// and replace today's previous 6.62 daily total with the newly confirmed 10.32 total.
+(function updateAliTodayTo1032(){
+ const flag='ali_today_net_1032_update_v5';
+ if(localStorage.getItem(flag)==='done') return;
+ const priorIds=new Set([
+  'ali-day-20261211-eurusd','ali-day-20261211-usdjpy','ali-day-20261211-usdchf',
+  'ali-day-20261211-usdcad','ali-day-20261211-gbpusd','ali-day-20261211-nzdusd',
+  'ali-day-20261211-audusd','ali-day-20261211-rounding'
+ ]);
+ const existing=journalEntries().filter(x=>!priorIds.has(x.id));
+ const newDetails=[
+  ['18:23:32','USD/CHF','BUY',0.59],['18:23:28','EUR/USD','SELL',0.40],
+  ['18:18:08','USD/JPY','SELL',-0.25],['18:17:54','NZD/USD','SELL',0.40],
+  ['18:16:50','EUR/USD','SELL',0.41],['18:07:46','AUD/USD','SELL',0.33],
+  ['18:07:43','USD/CAD','BUY',0.62],['18:07:41','USD/CHF','BUY',0.42],
+  ['18:07:38','GBP/USD','SELL',0.57],['18:07:35','EUR/USD','SELL',0.46],
+  ['18:23:51','GBP/USD','SELL',0.23],['18:23:49','USD/CAD','BUY',0.34]
+ ].map((r,i)=>({
+  id:'ali-20261211-evening-detail-'+(i+1),
+  ts:'2026-12-11T'+r[0]+':00+03:30',
+  jalali:'۱۴۰۵/۰۹/۲۰',symbol:r[1]+' · '+r[2],net:r[3],
+  note:'معامله بسته‌شده از تصاویر جدید Trendo؛ ردیف جزئیات برای بررسی، در جمع سود روزانه جداگانه شمرده نمی‌شود.',
+  source:'detail_reference'
+ }));
+ const daily={
+  id:'ali-day-20261211-net-v2',
+  ts:'2026-12-11T23:59:00+03:30',
+  jalali:'۱۴۰۵/۰۹/۲۰',
+  symbol:'سود خالص کل امروز — Trendo',
+  net:10.32,
+  note:'مجموع نهایی سود خالص امروز طبق تأیید کاربر؛ جایگزین رقم قبلی ۶٫۶۲ دلار است. این مبلغ یک‌بار در عملکرد روزانه شمرده می‌شود.',
+  source:'daily_component'
+ };
+ journalSave(existing.concat(newDetails,daily));
+ localStorage.setItem(flag,'done');
+})();
+
+
+// Update the broker-confirmed daily total to $11.87 and append five new
+// screenshot rows as detail-only references (never added a second time to P/L).
+(function updateAliDailyTo1187(){
+ const flag='ali_today_net_1187_update_v6';
+ if(localStorage.getItem(flag)==='done') return;
+ const rows=journalEntries().filter(x=>x.id!=='ali-day-20261211-net-v2');
+ const detail=[
+  ['21:14:23','AUD/USD','SELL',-0.41],
+  ['20:52:40','NZD/USD','SELL',0.36],
+  ['20:49:48','EUR/USD','SELL',0.88],
+  ['19:50:30','USD/CHF','BUY',0.78],
+  ['19:21:46','USD/JPY','BUY',0.25]
+ ].map((r,i)=>({
+  id:'ali-20261211-late-detail-'+(i+1),
+  ts:'2026-12-11T'+r[0]+':00+03:30',
+  jalali:'۱۴۰۵/۰۹/۲۰',
+  symbol:r[1]+' · '+r[2],
+  net:r[3],
+  note:'معامله بسته‌شده از تصویر جدید Trendo؛ فقط جزئیات معامله و خارج از جمع روزانه برای جلوگیری از دوباره‌شماری.',
+  source:'detail_reference'
+ }));
+ const daily={
+  id:'ali-day-20261211-net-v3',
+  ts:'2026-12-11T23:59:00+03:30',
+  jalali:'۱۴۰۵/۰۹/۲۰',
+  symbol:'سود خالص کل امروز — Trendo',
+  net:11.87,
+  note:'مجموع نهایی روز طبق عدد کل نمایش‌داده‌شده در تصویر Trendo؛ جایگزین ۱۰٫۳۲ دلار قبلی است، نه مبلغی که به آن اضافه شود.',
+  source:'daily_component'
+ };
+ journalSave(rows.concat(detail,daily));
+ localStorage.setItem(flag,'done');
+})();
+
+function journalAddDemoTrade(t){
+ const a=journalEntries();if(a.some(x=>x.source==='demo'&&x.demoId===String(t.id)))return;
+ a.push({id:'demo'+t.id,demoId:String(t.id),ts:t.closed||new Date().toISOString(),jalali:journalDate(new Date(t.closed||Date.now())),symbol:t.symbol,net:Number(t.net||0),note:'معامله دمو '+t.side+' · کمیسیون کسر شده',source:'demo'});
+ journalSave(a);journalRender();
+}
+
+const jc=journalCapitalSettings();
+ if($('jInitialCapital'))$('jInitialCapital').value=jc.initial;
+ if($('heroInitialInput'))$('heroInitialInput').value=jc.initial;
+ if($('capital'))$('capital').value=jc.initial;
+ if($('jStartDate'))$('jStartDate').value=jc.start;
+ // Mirror while typing, but do not re-render until the user commits the value.
+ $('jInitialCapital')?.addEventListener('input',()=>{if($('heroInitialInput'))$('heroInitialInput').value=$('jInitialCapital').value});
+ $('heroInitialInput')?.addEventListener('input',()=>{if($('jInitialCapital'))$('jInitialCapital').value=$('heroInitialInput').value});
+ $('jInitialCapital')?.addEventListener('change',()=>journalSaveCapital('jInitialCapital'));
+ $('jInitialCapital')?.addEventListener('blur',()=>journalSaveCapital('jInitialCapital'));
+ $('heroInitialInput')?.addEventListener('change',()=>journalSaveCapital('heroInitialInput'));
+ $('heroInitialInput')?.addEventListener('blur',()=>journalSaveCapital('heroInitialInput'));
+ $('saveHeroCapital')?.addEventListener('click',()=>journalSaveCapital('heroInitialInput'));
+ $('jStartDate')?.addEventListener('change',()=>journalSaveCapital('jInitialCapital'));
+ journalRender();renderSignalStats();renderEconomicNews();refreshEconomicNews();setInterval(checkEconomicNewsAlerts,60000);setInterval(refreshEconomicNews,900000);
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA registration failed:', err));
+  });
+}
+</script>
+
+</body></html>
