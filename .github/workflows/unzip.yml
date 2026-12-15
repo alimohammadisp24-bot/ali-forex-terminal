@@ -1,0 +1,30 @@
+name: Extract ALI FOREX ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p extracted
+          unzip -o ALI_FOREX_JOURNAL_SUCCESS_V49.zip -d extracted
+          cp -r extracted/* .
+          rm -rf extracted
+          rm -f ALI_FOREX_JOURNAL_SUCCESS_V49.zip
+
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Extract ALI FOREX V49"
+          git push
