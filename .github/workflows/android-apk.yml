@@ -1,11 +1,9 @@
-
 name: Build ALI FOREX Signed Android APK
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'index.html'
       - '.github/workflows/android-apk.yml'
@@ -16,7 +14,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,29 +34,11 @@ jobs:
           test -f index.html
           mkdir -p www
           cp index.html www/index.html
-
-          if [ -f manifest.webmanifest ]; then
-            cp manifest.webmanifest www/
-          fi
-
-          if [ -f sw.js ]; then
-            cp sw.js www/
-          fi
-
-          if [ -d icons ]; then
-            cp -r icons www/
-          fi
-
-          cat > package.json <<'EOF'
-          {
-            "name": "ali-forex",
-            "version": "1.0.0",
-            "private": true
-          }
-          EOF
-
+          [ ! -f manifest.webmanifest ] || cp manifest.webmanifest www/
+          [ ! -f sw.js ] || cp sw.js www/
+          [ ! -d icons ] || cp -r icons www/
+          npm init -y
           npm install --no-audit --no-fund @capacitor/core@6 @capacitor/android@6 @capacitor/cli@6
-
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.aliforex.terminal",
@@ -73,34 +52,26 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Prepare permanent signing key
+      - name: Decode permanent signing key
         env:
           KEY_DATA: ${{ secrets.ALI_KEYSTORE_BASE64 }}
         run: |
-          test -n "$KEY_DATA"
+          test -n "$KEY_DATA" || (echo "Missing ALI_KEYSTORE_BASE64 secret" && exit 1)
           echo "$KEY_DATA" | base64 --decode > "$RUNNER_TEMP/ali-forex.jks"
           test -s "$RUNNER_TEMP/ali-forex.jks"
 
       - name: Configure release signing
         env:
-          ALI_KEYSTORE_PASSWORD: ${{ secrets.ALI_KEYSTORE_PASSWORD }}
-          ALI_KEY_ALIAS: ${{ secrets.ALI_KEY_ALIAS }}
-          ALI_KEY_PASSWORD: ${{ secrets.ALI_KEY_PASSWORD }}
           KEYSTORE_FILE: ${{ runner.temp }}/ali-forex.jks
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
-          test -n "$ALI_KEYSTORE_PASSWORD"
-          test -n "$ALI_KEY_ALIAS"
-          test -n "$ALI_KEY_PASSWORD"
+          FILE="android/app/build.gradle"
+          test -f "$FILE"
+          sed -i -E "s/versionCode[[:space:]]+[0-9]+/versionCode ${BUILD_NUMBER}/" "$FILE"
+          cat >> "$FILE" <<'EOF'
 
-          python3 - <<'PY'
-          from pathlib import Path
-          import os, re
-
-          p = Path("android/app/build.gradle")
-          s = p.read_text()
-
-          signing = """
+          // ALI FOREX permanent release signing
+          android {
               signingConfigs {
                   release {
                       storeFile file(System.getenv("KEYSTORE_FILE"))
@@ -109,31 +80,13 @@ jobs:
                       keyPassword System.getenv("ALI_KEY_PASSWORD")
                   }
               }
-          """
-
-          if "signingConfigs {" not in s:
-              s = s.replace("    buildTypes {", signing + "\\n    buildTypes {", 1)
-
-          pattern = r"(buildTypes\\s*\\{\\s*release\\s*\\{)"
-          s, count = re.subn(
-              pattern,
-              r"\\1\\n            signingConfig signingConfigs.release",
-              s,
-              count=1
-          )
-
-          if count != 1:
-              raise SystemExit("Could not configure release signing")
-
-          s = re.sub(
-              r"versionCode\\s+\\d+",
-              "versionCode " + os.environ["BUILD_NUMBER"],
-              s,
-              count=1
-          )
-
-          p.write_text(s)
-          PY
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          EOF
 
       - name: Build signed APK
         env:
@@ -152,7 +105,7 @@ jobs:
           test -f "$APK"
           jarsigner -verify "$APK"
 
-      - name: Upload ALI FOREX APK
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
           name: ALI-FOREX-SIGNED-APK
